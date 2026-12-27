@@ -1,70 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anantapur Prime Properties</title><link rel="icon" href="img1.jpg">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 10% 5%,#c9e4d8 0,transparent 38%),radial-gradient(ellipse at 90% 30%,#d7d9ee 0,transparent 38%),radial-gradient(ellipse at 40% 95%,#e8dccb 0,transparent 40%),#edf0ed;background-attachment:fixed;color:#14251e;line-height:1.55}
-a{text-decoration:none;color:inherit}img{display:block;width:100%}.w{width:min(1000px,calc(100% - 28px));margin:auto}
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.24));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.95);border-radius:26px;box-shadow:0 12px 35px rgba(25,55,42,.09),inset 0 1px 1px rgba(255,255,255,.8)}
-header{position:sticky;top:8px;z-index:99;margin-top:8px}header .glass{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;line-height:1.15}.brand img{width:52px;border-radius:14px}
-nav{display:flex;gap:18px;font-size:13px;font-weight:650}nav a{transition:.25s}nav a:hover{color:#198052}
-.btn{display:inline-block;background:linear-gradient(135deg,#247d53,#0d4930);color:white;padding:12px 22px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(15,90,55,.2),inset 0 1px 1px #ffffff55;transition:.25s}.btn:hover{transform:translateY(-2px)}.btn.alt{background:rgba(255,255,255,.65);color:#183e2c;border:1px solid #fff;backdrop-filter:blur(15px)}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;padding-top:25px}.hero img{border-radius:30px;border:5px solid rgba(255,255,255,.65);box-shadow:0 18px 45px #173d2b25;-webkit-mask-image:linear-gradient(#000 90%,transparent)}.hero small{letter-spacing:3px;font-size:11px;font-weight:700;color:#438361}
-h1{font-size:clamp(34px,5vw,50px);line-height:1.08;margin:12px 0}h1 em{display:block;font-style:normal;color:#17683f;font-size:1.2em}.hero p{margin-bottom:20px;color:#4c6056}
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px;margin-top:12px;font-weight:700;font-size:13px}.trust div{display:flex;gap:10px;align-items:center;justify-content:center}i{font-style:normal;font-size:24px}
-.center{text-align:center;margin:38px 0 22px}h2{font-size:clamp(28px,4vw,38px);line-height:1.15}.center p{color:#65766d;margin-top:8px}
-.grid{align-items:start;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{overflow:hidden;border-radius:26px;background:linear-gradient(145deg,#ffffffd9,#ffffff80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #fff;box-shadow:0 12px 32px #173d2b14,inset 0 1px 1px #fff;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-5px);box-shadow:0 20px 42px #173d2b22}
-.pic{position:relative;overflow:hidden}.pic img{height:190px;object-fit:cover;transition:transform .5s}.card:hover .pic img{transform:scale(1.04)}
-.pic span{position:absolute;top:13px;left:13px;background:#ffffffc9;color:#145536;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:750}
-.body{padding:17px}h3{font-size:17px;margin-bottom:4px}.body p{font-size:12px;color:#596c60}
-.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;padding-bottom:12px;border-bottom:1px solid #173d2b18;font-weight:600}
-.row{display:flex;justify-content:space-between;align-items:center}.row b{font-size:22px;color:#155c39}.go{background:linear-gradient(145deg,#2b8b5a,#0b4b30);color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 14px #0b4b3040}
-.note{font-size:12px;margin-top:12px;color:#66776c}details{color:#53675b}details summary{cursor:pointer;color:#17683f;padding:8px 0}
-.banner{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;overflow:hidden;margin-top:25px}.banner div{padding:28px}.banner img{height:100%;min-height:340px;object-fit:cover}.banner p{margin:10px 0 15px;font-size:14px}.banner small{color:#268454;font-weight:800;letter-spacing:2px}
-#plots{padding:26px;margin-top:20px}#plots h2{margin:8px 0}#plots p{color:#52665a}
-.am{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-items:center;text-align:center;padding:22px;margin:20px auto 28px;font-size:12px;font-weight:700}.am i{display:block;margin-bottom:5px}.am b{font-size:16px}
-footer{background:linear-gradient(135deg,#0b3b26,#14583a);color:#fff;padding:30px 0 100px;text-align:center;border-radius:30px 30px 0 0;margin-top:25px}footer em{display:block;color:#d9eacb;font:italic 22px Georgia,serif;margin:10px 0}footer p{font-size:14px;margin-top:8px}footer a{color:#fff}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:999;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,rgba(47,196,112,.94),rgba(12,135,73,.94));display:grid;place-items:center;border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 25px #0003,inset 0 1px 2px #ffffff99;transition:transform .25s}.fab:hover{transform:translateY(-4px) scale(1.05)}.fab svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:700px){nav{order:3;width:100%;justify-content:space-between;font-size:12px;gap:8px}header .glass{padding:10px 12px}header .btn{padding:9px 13px;font-size:12px}.brand img{width:45px}.hero,.grid,.banner{grid-template-columns:1fr}.hero{gap:14px;padding-top:18px}.hero img{order:-1;max-height:260px;object-fit:cover}.hero p{font-size:14px}.trust{grid-template-columns:1fr 1fr;padding:15px}.trust div{justify-content:flex-start}.grid{gap:16px}.pic img{height:210px}.banner div{padding:22px}.banner img{min-height:220px;max-height:260px}.am{grid-template-columns:repeat(4,1fr);gap:15px}.am b{grid-column:1/-1}#plots{padding:20px!important}.fab{width:58px;height:58px;right:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anantapur Prime Properties</title>
+    <style>
+        :root {
+            --bg-color: #f3f2ec;
+            --text-color: #14251e;
+            --accent-color: #0d6350;
+            --secondary-color: #e8dccb;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .hero {
+            padding: 5rem 5% 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #e8dccb 0%, #f3f3ed 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5vw, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 3rem 0 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card-content p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 5rem;
+            background: #e8dccb;
+        }
+    </style>
 </head>
 <body>
-<header class="w"><div class="glass">
-<a class="brand" href="#home"><img src="img1.jpg" alt="Anantapur Prime Properties"><span style="color:#404f7f">ANANTAPUR<br><span style="color:#b27054">PRIME PROPERTIES</span></span></a>
-<a class="btn" href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener">WhatsApp Us</a>
-<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
-<main class="w">
-<section class="hero" id="home"><div><small>REAL ESTATE IN ANANTAPUR</small><h1>Find Your Dream Property in <em>Anantapur</em></h1>
-<p>Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across prime locations in Anantapur.</p>
-<a class="btn" href="https://wa.me/918074270701?text=Please%20share%20available%20properties" target="_blank" rel="noopener">Chat on WhatsApp →</a>
-<a class="btn alt" href="tel:+918074270701">📞 Call Now</a></div><img src="img2.jpg" alt="Anantapur clock tower"></section>
-<div class="glass trust" id="about"><div><i>🏠</i>AHUDA<br>Approved</div><div><i>🛡️</i>Ready for<br>Registration</div><div><i>📍</i>Prime Locations<br>in Anantapur</div><div><i>🤝</i>Trusted<br>Partner</div></div>
-<section id="properties"><div class="center"><h2>Featured Listings</h2><p>Tap any property to get full details, location map &amp; site visit booking on WhatsApp.</p></div>
-<div class="grid">
-<article class="card"><div class="pic"><img src="img3.jpg" alt="Premium Residential Plot"><span>Open Plot</span></div><div class="body"><h3>Premium Residential Plot</h3><p>📍 Kalyanadurgam Road, Anantapur</p><div class="spec"><p>3.5 Cents / 1500+ Sq.ft</p><p>East Facing</p></div><div class="row"><b>₹22 Lakhs*</b><a class="go" aria-label="Get details" target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%20Premium%20Residential%20Plot">→</a></div></div></article>
-<article class="card"><div class="pic"><img src="img4.jpg" alt="3BHK Duplex Villas" style="height:auto;aspect-ratio:4/3"><span>Duplex Villa</span></div><div class="body"><h3>3BHK Duplex Villas</h3><p>📍 Rudrampeta, NH-44, Near Sakshi Office</p><div class="spec"><p>East &amp; West Facing</p><p>AHUDA &amp; RERA Approved</p></div><div class="row"><b>₹99 Lakhs*</b><a class="go" aria-label="Get details" target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%203BHK%20Duplex%20Villas">→</a></div>
-<details style="font-size:13px;margin-top:10px"><summary><b>పూర్తి వివరాలు</b></summary>✨ Premium Living in the Heart of Anantapur<br>💰 Launching Price: ₹99 Lakhs<br>✔️ Premium Architecture &amp; Gated Community<br>✔️ Modern Lifestyle with Top-Class Amenities<br>🏊 Swimming Pool • 🏋️ Gym<br>🧘 Yoga Hall • 🎉 Banquet Hall<br>🏸 Shuttle Court • 🎮 Indoor Games<br>👶 Children’s Play Area<br>💇 Ladies Spa &amp; Salon<br>🛒 Departmental Store</details></div></article>
-<article class="card"><div class="pic"><img src="img5.jpg" alt="2 BHK Spacious Apartment"><span>Apartment</span></div><div class="body"><h3>2 BHK Spacious Apartment</h3><p>📍 Near SK University / Bangalore Hwy</p><div class="spec"><p>Area: 1,150 Sq.ft</p><p>Lift &amp; Power Backup</p></div><div class="row"><b>₹45 Lakhs*</b><a class="go" aria-label="Get details" target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%202%20BHK%20Spacious%20Apartment">→</a></div></div></article>
-</div><p class="note">*Prices subject to change. Images are illustrative. Verify approvals and documents before booking.</p></section>
-<section class="glass banner" id="projects"><div><small>NEWLY LAUNCHED</small><h2>Premium Plots &amp; 2BHK Independent Houses</h2>
-<p>📍 SK University దగ్గర, అనంతపురం<br>🌳 36 ఎకరాల 100% Gated Community<br>✅ <strong>AHUDA Approved | Spot Registration రెడీ!</strong></p>
-<p><strong>💎 Amenities</strong><br>🏢 5,200 sft Ultra-Modern Clubhouse<br>🏊 Swimming Pool • Gym • Banquet Hall<br>🛣️ 60 ft Approach Road, 40 &amp; 30 ft Internal Roads<br>🌿 పచ్చని Parks &amp; Avenue Plantation<br>🔒 24/7 Security</p>
-<a class="btn" href="https://wa.me/918074270701?text=SK%20University%20project%20details%20please" target="_blank" rel="noopener">WhatsApp లో వివరాలు →</a></div><img src="img6.jpg" alt="Gated layout"></section>
-<section class="glass" id="plots"><small style="color:#268454;font-weight:800">ALL DEVELOPMENTS COMPLETED</small><h2>Residential Plots near Vadiyam Peta, NH-44</h2>
-<p style="font-size:20px;font-weight:800;color:#155c39;margin:8px 0">Plot Sizes: 3.44 &amp; 6.88 Cents</p>
-<p style="margin-bottom:14px">🌳 Avenue Plantation<br>🛣️ 40 ft BT Roads — easy access కోసం<br>💧 Water &amp; Electricity connections ready<br>🛝 పిల్లల కోసం Play Area<br>💡 Evening time కి Street Lights<br>🚰 Proper Drainage System<br>🛢️ Overhead Water Tank<br>🏛️ Beautiful Entrance Arch &amp; Name Board</p>
-<a class="btn" href="https://wa.me/918074270701?text=Vadiyam%20Peta%20plot%20details%20please" target="_blank" rel="noopener">WhatsApp లో వివరాలు →</a></section>
-<div class="glass am"><b>Clubhouse Amenities</b><div><i>🏊</i>Swimming Pool</div><div><i>🏋️</i>Gym</div><div><i>🥂</i>Banquet Hall</div><div><i>🌳</i>Parks &amp; Greenery</div><div><i>🛡️</i>24/7 Security</div><div><i>🚗</i>Car Parking</div><div><i>📹</i>CCTV</div></div>
-</main>
-<footer id="contact"><img src="img7.jpg" alt="Anantapur Prime Properties" style="width:180px;margin:0 auto;border-radius:16px"><em>Your Dream, Our Priority.</em><p>📍 Anantapur, Andhra Pradesh<br><a href="tel:+918074270701">📞 +91 80742 70701</a></p><p>© 2026 Anantapur Prime Properties. All rights reserved.</p></footer>
-<a class="fab" aria-label="Chat on WhatsApp" href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20property%20details" target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8c0 4 3 7 7 7"/></svg>
-</a>
+
+    <header>
+        <a href="#" class="logo">Anantapur Prime Properties</a>
+        <nav>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Your Dream, Our Priority.</h1>
+        <p>Premium Residential Plots, Villas, and Apartments in Anantapur.</p>
+        <a href="#contact" class="btn">Enquire Now</a>
+    </section>
+
+    <h2 class="section-title" id="projects">Featured Listings</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="img1.jpg" alt="Premium Residential Plot">
+            <div class="card-content">
+                <h3>Premium Residential Plot</h3>
+                <p>Kalyandurgam Road, Anantapur. 3.5 Cents / 1500+ Sq.ft</p>
+                <p style="font-weight: bold; margin-top: 10px;">₹22 Lakhs*</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="img2.jpg" alt="3BHK Duplex Villas">
+            <div class="card-content">
+                <h3>3BHK Duplex Villas</h3>
+                <p>Rudrampeta, NH-44. RERA Approved Gated Community.</p>
+                <p style="font-weight: bold; margin-top: 10px;">₹99 Lakhs*</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="img3.jpg" alt="Luxury Apartments">
+            <div class="card-content">
+                <h3>Spacious Apartments</h3>
+                <p>SK University Road. Modern amenities, ready to move.</p>
+                <p style="font-weight: bold; margin-top: 10px;">₹45 Lakhs*</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="about">
+        <p>Anantapur Prime Properties</p>
+        <p>Your Trusted Real Estate Partner in Anantapur.</p>
+    </footer>
+
 </body>
 </html>
