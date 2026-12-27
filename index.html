@@ -73,6 +73,8 @@ h1 em{background:linear-gradient(100deg,#0b4a2e,#1d7a4d 55%,#b08a3e);-webkit-bac
 .row b{font-family:"Playfair Display",Georgia,serif;font-size:24px}
 .pic span{background:#082e1fd9;border:1px solid #d9b86a}
 footer{background:linear-gradient(160deg,#0f4a31,#061f15);border-top:2px solid #b88d3d}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;border-radius:18px;min-width:0}.gal img{flex:0 0 100%;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}.gal:has(img:nth-child(2)) img{flex-basis:92%}.gal:empty{display:none}
+.banner>div{min-width:0}.banner .bgal{padding:12px}#plots .gal{margin-bottom:14px}
 </style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></head><body><div class="splash" aria-hidden="true"><img src="img7.jpg" alt=""></div>
 <header class="w"><div class="glass"><a class="brand" href="#home"><img src="img1.jpg" alt=""><span style="color:#404f7f">ANANTAPUR<br><span style="color:#b27054">PRIME PROPERTIES</span></span></a><a class="btn" href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener">WhatsApp Us</a>
 <nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
@@ -115,5 +117,15 @@ $('visit').onsubmit=e=>{e.preventDefault();location.href='https://wa.me/91807427
 <script>
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.hero,.trust,.cta,.center,.card,.banner,#plots,.tool,.am').forEach(el=>{el.classList.add('rv');setTimeout(()=>io.observe(el),1300)})}
+</script>
+<script>
+function gallery(box,key,old){const g=document.createElement('div');g.className='gal';
+const add=(src,fail)=>{const i=new Image();i.alt=key+' photo';i.onerror=fail||(()=>i.remove());i.src=src;g.appendChild(i);return i};
+const first=add(key+'1.jpg');if(old){first.onerror=()=>{first.onerror=()=>first.remove();first.src=old}}
+for(let n=2;n<=5;n++)add(key+n+'.jpg');box.prepend(g)}
+const keys={'Open Plot':'plot','Duplex Villa':'duplex','Apartment':'apartment'};
+document.querySelectorAll('.card .pic').forEach(p=>{const i=p.querySelector('img'),old=i.getAttribute('src');i.remove();gallery(p,keys[p.querySelector('span').textContent],old)});
+const bi=document.querySelector('.banner>img');if(bi){const d=document.createElement('div');d.className='bgal';const old=bi.getAttribute('src');bi.replaceWith(d);gallery(d,'sk',old)}
+const v=document.getElementById('plots');if(v)gallery(v,'vadiyam');
 </script>
 </body></html>
