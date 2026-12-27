@@ -106,4 +106,260 @@
 
     .hero p {
       color: var(--muted);
-      max
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-banner {
+      height: 170px;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-location {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .card-details {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .card-details li {
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      padding: 0 20px 20px;
+    }
+
+    .card-footer .btn {
+      width: 100%;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #052e16;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 200;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">Anantapur <span>Prime Properties</span></div>
+      <a class="btn btn-wa" href="https://wa.me/918074270701?text=Hi%20Anantapur%20Prime%20Properties,%20I%20am%20interested%20in%20a%20property." target="_blank">
+        WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Find Your Dream Property in <span>Anantapur</span></h1>
+    <p>
+      Residential Plots, Independent Houses, Duplex Villas, Apartments & Modern Interior Designs across prime locations in Anantapur.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-wa" href="https://wa.me/918074270701?text=Hi,%20please%20share%20latest%20available%20properties%20in%20Anantapur." target="_blank">
+        Chat on WhatsApp
+      </a>
+      <a class="btn btn-call" href="tel:+918074270701">
+        Call Now
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Featured Listings</h2>
+    <p class="section-sub">Tap any property to get full details, location map & site visit booking on WhatsApp.</p>
+
+    <div class="grid">
+      <!-- Card 1 -->
+      <article class="card">
+        <div>
+          <div class="card-banner">
+            <span class="badge">Open Plot</span>
+            <!-- ఇక్కడ మీ ఫొటో పెట్టాలంటే: <img src="plot.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+            Prime Residential Layout Photo
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Premium Residential Plot</h3>
+            <p class="card-location">Kalyanadurgam Road, Anantapur</p>
+            <ul class="card-details">
+              <li>• Size: 3.5 Cents / 1500+ Sq.ft</li>
+              <li>• Facing: East Facing | Clear Title</li>
+              <li>• Highlights: BT Roads, Electricity & Drainage</li>
+            </ul>
+            <div class="price">₹22 Lakhs*</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-wa" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%20Premium%20Residential%20Plot%20at%20Kalyanadurgam%20Road." target="_blank">
+            Get Details on WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <div>
+          <div class="card-banner">
+            <span class="badge">Duplex Villa</span>
+            Independent House / Villa Photo
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">3 BHK Modern Duplex House</h3>
+            <p class="card-location">Rudrampeta Bypass, Anantapur</p>
+            <ul class="card-details">
+              <li>• Plot Area: 3 Cents | Built-up: 2,100 Sq.ft</li>
+              <li>• Features: Car Parking, False Ceiling, Modular Kitchen</li>
+              <li>• Status: Ready to Move</li>
+            </ul>
+            <div class="price">₹85 Lakhs*</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-wa" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%203%20BHK%20Modern%20Duplex%20House%20at%20Rudrampeta%20Bypass." target="_blank">
+            Get Details on WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div>
+          <div class="card-banner">
+            <span class="badge">Apartment</span>
+            2 BHK / 3 BHK Flat Photo
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">2 BHK Spacious Apartment</h3>
+            <p class="card-location">Near SK University / Bangalore Highway</p>
+            <ul class="card-details">
+              <li>• Area: 1,150 Sq.ft | Lift & Power Backup</li>
+              <li>• Bank Loan Facility Available</li>
+              <li>• Near Schools, Hospitals & Highway</li>
+            </ul>
+            <div class="price">₹45 Lakhs*</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-wa" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%202%20BHK%20Apartment%20near%20Bangalore%20Highway." target="_blank">
+            Get Details on WhatsApp
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <a class="floating-wa" href="https://wa.me/918074270701?text=Hi%20Anantapur%20Prime%20Properties,%20I%20want%20to%20book%20a%20site%20visit." target="_blank">
+    WhatsApp
+  </a>
+
+  <footer>
+    <p>© 2026 Anantapur Prime Properties. All rights reserved.</p>
+    <p>*Prices and availability are subject to change. Contact us for exact details.</p>
+  </footer>
+
+</body>
+</html>
