@@ -146,4 +146,58 @@ f.onsubmit=ev=>{ev.preventDefault();const m='*Requirement:* '+e.t.value+(e.t.val
 const pick=f=>{let n=0;b.forEach(x=>x.classList.toggle('on',x.dataset.f===f));c.forEach(x=>{const ok=f==='all'||x.dataset.c.split(' ').includes(f);x.hidden=!ok;if(ok){n++;x.classList.add('in')}});document.getElementById('none').hidden=n>0};
 b.forEach(x=>x.onclick=()=>pick(x.dataset.f));pick('all')})();
 </script>
-</body></html> 
+<!-- ANIMATIONS ADD-ON START  -->
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#1d7a4d,#d9b86a);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+.mq{overflow:hidden;margin-top:14px;padding:11px 0;border-radius:99px;background:#082e1f;color:#f0d58a;font-weight:700;font-size:14px;white-space:nowrap}
+.mq div{display:inline-flex;animation:mq 18s linear infinite}
+.mq span{padding-right:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+h1{animation:slideIn .9s 1.4s cubic-bezier(.2,.8,.2,1) both}
+h1 em{background-size:200% 100%;animation:shine 3s linear infinite alternate}
+@keyframes slideIn{from{opacity:0;transform:translateY(36px)}}
+@keyframes shine{to{background-position:100% 0}}
+.word{display:block;font-size:22px;font-weight:800;color:#9a7a32;min-height:34px}
+.word b{display:inline-block;animation:flip .5s ease both}
+@keyframes flip{from{opacity:0;transform:translateY(100%)}}
+.vban{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.cta .btn:first-child{position:relative;overflow:hidden}
+.cta .btn:first-child::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6,transparent);animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.fab{animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #1fb457aa}100%{box-shadow:0 0 0 18px #1fb45700}}
+.hint{display:none;text-align:center;font-size:13px;font-weight:700;color:#10502f;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-10px)}}
+/* mobile: project cards swipe */
+@media(max-width:800px){
+.grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 20px;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.grid .card{flex:0 0 86%;min-width:0;scroll-snap-align:center}
+.gal{overscroll-behavior-x:contain}
+.hint{display:block}
+}
+@media(prefers-reduced-motion:reduce){.mq div,h1,h1 em,.word b,.vban,.cta .btn::after,.fab,.hint{animation:none!important}}
+</style>
+<script>
+(()=>{
+const q=s=>document.querySelector(s);
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h?scrollY/h:0)+')'},{passive:true});
+
+const items='<span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>';
+const mq=document.createElement('div');mq.className='mq';mq.innerHTML='<div>'+items+items+'</div>';q('.hero').before(mq);
+
+const words=['Plots','Duplex Villas','Independent Houses','Apartments','Interiors'];
+const w=document.createElement('span');w.className='word';q('.hero h1').after(w);
+let n=0;const next=()=>w.innerHTML='✨ <b>'+words[n++%words.length]+'</b>';
+next();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(next,2000);
+
+const grid=q('.grid');
+const hint=document.createElement('p');hint.className='hint';hint.textContent='👈 Swipe చేసి చూడండి';grid.before(hint);
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>grid.scrollTo({left:0})));
+})();
+</script>
+<!-- ANIMATIONS ADD-ON END -->
+</body></html>
