@@ -24,6 +24,14 @@
       overflow-x: hidden;
     }
     .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Top Scroll Progress Bar */
+    #scrollBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+      background: linear-gradient(90deg, #0284c7, #2563eb, #38bdf8);
+      transform-origin: 0 50%; transform: scaleX(0); z-index: 100;
+    }
+
     .navbar-glass {
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(18px) saturate(180%);
@@ -37,71 +45,104 @@
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
+
+    /* Bouncy Staggered Headline Words */
     @keyframes springWord {
-      0% { opacity: 0; transform: translateY(22px) scale(0.9); }
-      60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
+      58% { opacity: 1; transform: translateY(-7px) scale(1.04); }
+      80% { transform: translateY(2px) scale(0.99); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .spring-word { display: inline-block; animation: springWord 0.7s var(--spring) both; }
-    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-    @keyframes floatMid { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-7px) rotate(1.5deg)} }
-    .anim-float-slow { animation: floatSlow 5.6s ease-in-out infinite; }
-    .anim-float-mid { animation: floatMid 4.5s ease-in-out infinite; }
+    .spring-word { display: inline-block; opacity: 0; animation: springWord 0.8s var(--spring) forwards; }
 
+    /* Rotating Property Word */
+    @keyframes flipWord { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .rot-word b { display: inline-block; animation: flipWord 0.45s var(--spring) both; }
+
+    /* Liquid Pebble Organic Morph + Float */
+    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes floatMid { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(1.5deg)} }
+    @keyframes floatBubble { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-12px) scale(1.08)} }
+    @keyframes morphDrop {
+      0%, 100% { border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
+      33% { border-radius: 48% 52% 58% 42% / 56% 44% 52% 48%; }
+      66% { border-radius: 54% 46% 40% 60% / 48% 58% 42% 52%; }
+    }
+    .anim-float-slow { animation: floatSlow 5.2s ease-in-out infinite; }
+    .anim-float-mid { animation: floatMid 4.2s ease-in-out infinite; }
+    .anim-float-bubble { animation: floatBubble 4.8s ease-in-out infinite; }
+
+    /* Realistic 3D Mini Liquid Drops */
     .mini-drop {
       position: absolute; border-radius: 50%; pointer-events: none; z-index: 15;
       background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.98) 0%, rgba(224,242,254,.65) 30%, rgba(125,211,252,.25) 65%, rgba(255,255,255,.9) 92%);
       border: 1px solid rgba(255,255,255,.95);
       box-shadow: 0 10px 20px -6px rgba(15,23,42,.2), inset -3px -4px 8px rgba(14,165,233,.22), inset 3px 3px 7px rgba(255,255,255,.96);
     }
-
-    /* Shape 2 Organic Pebble Liquid Glass Frame (NO foreignObject!) */
-    .pebble-box {
-      position: relative;
-      width: 100%;
-      max-width: 540px;
-      aspect-ratio: 600 / 540;
-      margin: 0 auto;
+    .mini-drop::after {
+      content: ''; position: absolute; top: 18%; left: 22%; width: 30%; height: 18%;
+      border-radius: 50%; background: rgba(255,255,255,.96); transform: rotate(-30deg);
     }
+
+    /* Shape 2 Liquid Glass Pebble Frame */
+    .pebble-box { position: relative; width: 100%; max-width: 540px; aspect-ratio: 600 / 540; margin: 0 auto; }
     .pebble-media {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      position: relative; width: 100%; height: 100%;
       border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
       overflow: hidden;
-      border: 6px solid rgba(255, 255, 255, 0.92);
+      border: 6px solid rgba(255, 255, 255, 0.94);
       box-shadow:
-        0 24px 50px -18px rgba(2, 132, 199, 0.35),
-        inset 0 0 0 3px rgba(125, 211, 252, 0.55),
+        0 26px 52px -18px rgba(2, 132, 199, 0.36),
+        inset 0 0 0 3px rgba(125, 211, 252, 0.58),
         inset 0 14px 28px rgba(255, 255, 255, 0.45);
       background: linear-gradient(135deg, #bae6fd, #e0f2fe);
+      animation: morphDrop 9s ease-in-out infinite, floatSlow 5.2s ease-in-out infinite;
     }
-    .pebble-media img,
-    .pebble-media video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .pebble-media img, .pebble-media video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .pebble-media img { z-index: 1; }
     .pebble-media video { z-index: 2; }
 
-    .spring-hover { transition: transform 0.3s var(--spring), box-shadow 0.3s ease; }
-    .spring-hover:hover { transform: translateY(-5px) scale(1.015); }
+    /* Marquee Strip */
+    .mq { overflow: hidden; padding: 10px 0; border-radius: 99px; background: #0f172a; color: #7dd3fc; font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .mq-track { display: inline-flex; animation: mqScroll 20s linear infinite; }
+    .mq-track span { padding-right: 32px; }
+    @keyframes mqScroll { to { transform: translateX(-50%); } }
+
+    /* Button Sweep Shine */
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 42%; left: -60%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,.45), transparent);
+      animation: sweep 3s ease-in-out infinite;
+    }
+    @keyframes sweep { 60%, 100% { left: 130%; } }
+
+    /* Scroll Reveal */
+    .rv { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s var(--spring); }
+    .rv.in { opacity: 1; transform: translateY(0); }
+
+    .spring-hover { transition: transform 0.32s var(--spring), box-shadow 0.32s ease; }
+    .spring-hover:hover { transform: translateY(-6px) scale(1.015); }
     .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .gal::-webkit-scrollbar { display: none; }
     .gal img { flex: 0 0 100%; width: 100%; aspect-ratio: 4/3; object-fit: cover; scroll-snap-align: start; background: #e2e8f0; }
     .chip-on { background: linear-gradient(135deg, #0284c7, #1d4ed8) !important; color: #fff !important; border-color: transparent !important; }
+
+    /* Floating WhatsApp Ping */
     .fab {
       position: fixed; right: 18px; bottom: 20px; z-index: 60; width: 58px; height: 58px;
       border-radius: 50%; background: #1fb457; display: grid; place-items: center;
       box-shadow: 0 10px 24px rgba(31,180,87,.45);
+      animation: waPing 1.9s infinite;
     }
+    @keyframes waPing { 0% { box-shadow: 0 0 0 0 rgba(31,180,87,.65); } 100% { box-shadow: 0 0 0 20px rgba(31,180,87,0); } }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <div id="scrollBar"></div>
 
   <!-- 1. SINGLE FIXED FROSTED NAVBAR -->
   <header class="navbar-glass fixed top-0 left-0 right-0 z-50 h-[68px]">
@@ -124,7 +165,7 @@
 
       <div class="flex items-center gap-2">
         <a href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener"
-           class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-md">
+           class="btn-shine px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-md">
           WhatsApp Us
         </a>
         <button id="menuToggle" type="button" aria-label="Menu"
@@ -145,8 +186,15 @@
     </div>
   </header>
 
-  <!-- 2. HERO WITH LIQUID GLASS ORGANIC PEBBLE -->
-  <section id="home" class="pt-[88px] pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <!-- 2. HERO WITH MORPHING LIQUID GLASS PEBBLE -->
+  <section id="home" class="pt-[86px] pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="mq mb-6">
+      <div class="mq-track">
+        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
+        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
       <div class="text-center lg:text-left space-y-4">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-sky-200 text-[11px] font-bold tracking-[0.14em] text-sky-700 uppercase">
@@ -156,11 +204,13 @@
 
         <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 leading-[1.08]">
           <span class="spring-word" style="animation-delay:.06s">Find</span>
-          <span class="spring-word" style="animation-delay:.12s">Your</span>
-          <span class="spring-word" style="animation-delay:.18s">Dream</span><br class="hidden sm:block" />
-          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.26s">Property</span>
-          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.34s">in Anantapur</span>
+          <span class="spring-word" style="animation-delay:.14s">Your</span>
+          <span class="spring-word" style="animation-delay:.22s">Dream</span><br class="hidden sm:block" />
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.3s">Property</span>
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.38s">in Anantapur</span>
         </h1>
+
+        <div id="rotWord" class="rot-word text-lg font-extrabold text-sky-700 min-h-[28px]">✨ <b>Duplex Villas</b></div>
 
         <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto lg:mx-0">
           Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across prime locations in Anantapur.
@@ -168,7 +218,7 @@
 
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
           <a href="https://wa.me/918074270701?text=Please%20share%20available%20properties" target="_blank" rel="noopener"
-             class="px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
+             class="btn-shine px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
             Chat on WhatsApp →
           </a>
           <a href="tel:+918074270701"
@@ -178,19 +228,20 @@
         </div>
       </div>
 
-      <!-- Liquid Glass Pebble Showcase -->
+      <!-- Morphing Liquid Glass Pebble -->
       <div class="relative flex items-center justify-center">
         <div class="pebble-box">
-          <div class="mini-drop anim-float-mid" style="top:3%;left:10%;width:38px;height:38px;"></div>
-          <div class="mini-drop anim-float-slow" style="bottom:5%;right:4%;width:44px;height:44px;"></div>
+          <div class="mini-drop anim-float-bubble" style="top:3%;left:8%;width:40px;height:40px;"></div>
+          <div class="mini-drop anim-float-mid" style="top:16%;left:2%;width:18px;height:18px;"></div>
+          <div class="mini-drop anim-float-bubble" style="bottom:5%;right:4%;width:46px;height:46px;"></div>
 
-          <div class="pebble-media anim-float-slow">
+          <div class="pebble-media">
             <img src="img4.jpg" alt="Anantapur Prime Properties" />
             <video id="heroVid" src="welcome.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
           </div>
 
           <button type="button" id="sndBtn" aria-label="Toggle video sound"
-                  class="glass-card absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center text-lg shadow-lg z-20">
+                  class="glass-card spring-hover absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center text-lg shadow-lg z-20">
             🔇
           </button>
 
@@ -202,7 +253,7 @@
       </div>
     </div>
 
-    <div class="glass-card rounded-3xl p-4 sm:p-5 mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm font-bold text-slate-800">
+    <div class="rv glass-card rounded-3xl p-4 sm:p-5 mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm font-bold text-slate-800">
       <div>🏡 AHUDA Approved</div>
       <div>🛡️ Ready for Registration</div>
       <div>📍 Prime Locations</div>
@@ -212,12 +263,12 @@
 
   <!-- 3. PROJECTS SECTION -->
   <section id="properties" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center mb-6">
+    <div class="rv text-center mb-6">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Our Projects</h2>
       <p class="text-slate-600 text-sm mt-1">Property రకం ఎంచుకోండి.</p>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-2 mb-6" id="chips">
+    <div class="rv flex flex-wrap justify-center gap-2 mb-6" id="chips">
       <button type="button" data-f="all" class="chip-on px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">All</button>
       <button type="button" data-f="plots" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Plots</button>
       <button type="button" data-f="villas" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Villas &amp; Houses</button>
@@ -225,7 +276,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="grid">
-      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="villas">
+      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="villas">
         <div class="relative pic" data-key="duplex" data-old="img4.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Duplex Villa</span>
         </div>
@@ -254,7 +305,7 @@
         </div>
       </article>
 
-      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots villas">
+      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots villas">
         <div class="relative pic" data-key="sk" data-old="img6.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Plots &amp; Houses</span>
         </div>
@@ -278,7 +329,7 @@
         </div>
       </article>
 
-      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots">
+      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots">
         <div class="relative pic" data-key="vadiyam" data-old="img4.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Open Plots</span>
         </div>
@@ -305,12 +356,11 @@
     <p id="none" class="text-center text-sm mt-6 hidden">
       Apartment వివరాల కోసం <a class="text-sky-700 font-bold underline" href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener">WhatsApp చేయండి</a>.
     </p>
-    <p class="text-center text-xs text-slate-500 mt-4">*Prices subject to change. Images are illustrative. Verify approvals and documents before booking.</p>
   </section>
 
   <!-- 4. FORMS -->
   <section id="requirement" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-    <div class="glass-card rounded-3xl p-6">
+    <div class="rv glass-card rounded-3xl p-6">
       <h2 class="font-display text-2xl font-bold">మీ Requirement</h2>
       <p class="text-xs text-slate-600 mt-1 mb-4">మీకు సరైన options suggest చేయడానికి ఈ details తెలియజేయండి.</p>
       <form id="req" class="space-y-3 text-sm">
@@ -327,11 +377,11 @@
           <option value="">ఎప్పట్లో కొనాలనుకుంటున్నారు?</option>
           <option>వెంటనే</option><option>1–3 నెలల్లో</option><option>3–6 నెలల్లో</option><option>6 నెలల తర్వాత</option>
         </select>
-        <button class="w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
+        <button class="btn-shine w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
       </form>
     </div>
 
-    <div class="glass-card rounded-3xl p-6">
+    <div class="rv glass-card rounded-3xl p-6">
       <h2 class="font-display text-2xl font-bold">Site Visit Book చేయండి</h2>
       <p class="text-xs text-slate-600 mt-1 mb-4">మీకు అనుకూలమైన తేదీని ఎంచుకోండి.</p>
       <form id="visit" class="space-y-3 text-sm">
@@ -342,7 +392,7 @@
           <option>Vadiyam Peta Plots</option>
         </select>
         <input id="dt" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
-        <button class="w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
+        <button class="btn-shine w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
       </form>
     </div>
   </section>
@@ -350,13 +400,13 @@
   <!-- 5. SOCIALS & ABOUT -->
   <section id="about" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-5">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="glass-card rounded-3xl p-6 text-center">
+      <div class="rv glass-card rounded-3xl p-6 text-center spring-hover">
         <h3 class="font-display text-xl font-bold">YouTube Channel</h3>
         <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ home tours, కొత్త ప్రాజెక్ట్ videos మా channel లో చూడండి.</p>
         <a href="https://youtube.com/@anantapurprimeproperties-hu3oi" target="_blank" rel="noopener"
            class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-red-600">▶ Subscribe చేయండి</a>
       </div>
-      <div class="glass-card rounded-3xl p-6 text-center">
+      <div class="rv glass-card rounded-3xl p-6 text-center spring-hover">
         <h3 class="font-display text-xl font-bold">Instagram Page</h3>
         <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ reels, కొత్త listings కోసం follow అవ్వండి.</p>
         <a href="https://www.instagram.com/anantapur_prime_properties" target="_blank" rel="noopener"
@@ -364,7 +414,7 @@
       </div>
     </div>
 
-    <div class="glass-card rounded-3xl p-6 text-center">
+    <div class="rv glass-card rounded-3xl p-6 text-center">
       <h2 class="font-display text-2xl font-bold">మా గురించి</h2>
       <p class="text-sm text-slate-700 mt-2 max-w-3xl mx-auto leading-relaxed">
         రియల్ ఎస్టేట్‌లో <b>10 ఏళ్ల అనుభవం</b>. <b>Anantapur Prime Properties</b> అనంతపురంలో ప్లాట్లు, ఇళ్లు, Duplex Villas కొనాలనుకునే వారికి సహాయం చేస్తుంది. మీ budget, అవసరానికి తగిన property చూపించడం, site visit ఏర్పాటు చేయడం, documents వివరాలు తెలియజేయడం మా పని. ఇంటీరియర్ పనులు కూడా చేయిస్తాం.
@@ -387,11 +437,40 @@
   </a>
 
   <script>
+    // Top scroll progress bar
+    const scrollBar = document.getElementById('scrollBar');
+    addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      scrollBar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    }, { passive: true });
+
+    // Rotating word under hero headline
+    const words = ['Duplex Villas', 'Open Plots', 'Independent Houses', 'Apartments', 'Interiors'];
+    const rotWord = document.getElementById('rotWord');
+    let wi = 1;
+    setInterval(() => {
+      rotWord.innerHTML = '✨ <b>' + words[wi++ % words.length] + '</b>';
+    }, 2200);
+
+    // Scroll reveal animation
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+    }
+
+    // Mobile menu
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     menuToggle.onclick = () => mobileMenu.classList.toggle('hidden');
     document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
 
+    // Video sound toggle
     const sndBtn = document.getElementById('sndBtn');
     const heroVid = document.getElementById('heroVid');
     if (sndBtn && heroVid) {
@@ -402,6 +481,7 @@
       };
     }
 
+    // Filter chips
     const chips = document.querySelectorAll('#chips button');
     const cards = document.querySelectorAll('#grid article');
     const none = document.getElementById('none');
@@ -419,6 +499,7 @@
       };
     });
 
+    // Multi-photo galleries
     document.querySelectorAll('.pic').forEach(box => {
       const key = box.dataset.key, old = box.dataset.old;
       const g = document.createElement('div');
@@ -438,6 +519,7 @@
       box.appendChild(g);
     });
 
+    // Forms to WhatsApp
     const req = document.getElementById('req'), bhkl = document.getElementById('bhkl');
     req.elements.t.onchange = () => { bhkl.style.display = req.elements.t.value === 'Plot' ? 'none' : ''; };
     req.onsubmit = e => {
