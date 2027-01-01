@@ -125,9 +125,79 @@
 
     .spring-hover { transition: transform 0.32s var(--spring), box-shadow 0.32s ease; }
     .spring-hover:hover { transform: translateY(-6px) scale(1.015); }
-    .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+
+    /* 16:9 Swipe Gallery + Counter */
+    .gal {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      aspect-ratio: 16 / 9;
+      background: #e2e8f0;
+    }
     .gal::-webkit-scrollbar { display: none; }
-    .gal img { flex: 0 0 100%; width: 100%; aspect-ratio: 4/3; object-fit: cover; scroll-snap-align: start; background: #e2e8f0; }
+    .gal img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      scroll-snap-align: start;
+      display: block;
+    }
+    .gal-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 10;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+    .gal-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    .gal-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 5px;
+    }
+    .gal-dots button {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .gal-dots button.active {
+      width: 16px;
+      background: #fff;
+    }
+
     .chip-on { background: linear-gradient(135deg, #0284c7, #1d4ed8) !important; color: #fff !important; border-color: transparent !important; }
 
     /* Floating WhatsApp Ping */
@@ -265,7 +335,7 @@
   <section id="properties" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="rv text-center mb-6">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Our Projects</h2>
-      <p class="text-slate-600 text-sm mt-1">Property రకం ఎంచుకోండి.</p>
+      <p class="text-slate-600 text-sm mt-1">Property రకం ఎంచుకోండి • Swipe images to view angles.</p>
     </div>
 
     <div class="rv flex flex-wrap justify-center gap-2 mb-6" id="chips">
@@ -275,9 +345,9 @@
       <button type="button" data-f="apartment" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Apartments</button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="grid">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid">
       <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="villas">
-        <div class="relative pic" data-key="duplex" data-old="img4.jpg">
+        <div class="relative pic" data-key="duplex" data-imgs="img4.jpg,img6.jpg,img1.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Duplex Villa</span>
         </div>
         <div class="p-5">
@@ -306,7 +376,7 @@
       </article>
 
       <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots villas">
-        <div class="relative pic" data-key="sk" data-old="img6.jpg">
+        <div class="relative pic" data-key="sk" data-imgs="img6.jpg,img4.jpg,img1.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Plots &amp; Houses</span>
         </div>
         <div class="p-5">
@@ -330,7 +400,7 @@
       </article>
 
       <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots">
-        <div class="relative pic" data-key="vadiyam" data-old="img4.jpg">
+        <div class="relative pic" data-key="vadiyam" data-imgs="img4.jpg,img1.jpg,img6.jpg">
           <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Open Plots</span>
         </div>
         <div class="p-5">
@@ -343,196 +413,289 @@
           <details class="text-xs text-slate-600 mt-3">
             <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
             <p class="mt-2 leading-relaxed">
-              🌳 Avenue Plantation • 🛣️ 40 ft BT Roads<br>
-              💧 Water &amp; Electricity connections ready<br>
-              🛝 Play Area • 💡 Street Lights • 🚰 Proper Drainage<br>
-              🛢️ Overhead Water Tank • 🏛️ Entrance Arch
+              ✅ All Developments Completed • Ready for Registration<br>
+              📐 Plot Sizes: 3.44 &amp; 6.88 Cents<br>
+              🛣️ Direct access near NH-44, Vadiyam Peta<br>
+              ⚡ Electricity, Drainage, BT Roads &amp; Avenue Plantation
+            </p>
+          </details>
+        </div>
+      </article>
+
+      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="apartment">
+        <div class="relative pic" data-key="apt" data-imgs="img6.jpg,img4.jpg,img1.jpg">
+          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Apartments</span>
+        </div>
+        <div class="p-5">
+          <small class="text-sky-700 font-bold text-xs">Prime Residential</small>
+          <h3 class="font-display text-xl font-bold mt-0.5">2BHK &amp; 3BHK Luxury Apartments</h3>
+          <p class="text-xs text-slate-600 mt-1">📍 Prime Locations, Anantapur</p>
+          <p class="text-xs font-bold text-slate-800 mt-2">Lift • Covered Parking • 24/7 Power Backup</p>
+          <a href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener"
+             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
+          <details class="text-xs text-slate-600 mt-3">
+            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
+            <p class="mt-2 leading-relaxed">
+              🏢 Spacious 2BHK &amp; 3BHK Ventilated Flats<br>
+              🧭 100% Vaastu Compliant • Car Parking<br>
+              🏦 Bank Loan Facility Available<br>
+              🛋️ Custom Interior Design Support
             </p>
           </details>
         </div>
       </article>
     </div>
-
-    <p id="none" class="text-center text-sm mt-6 hidden">
-      Apartment వివరాల కోసం <a class="text-sky-700 font-bold underline" href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener">WhatsApp చేయండి</a>.
-    </p>
   </section>
 
-  <!-- 4. FORMS -->
-  <section id="requirement" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-    <div class="rv glass-card rounded-3xl p-6">
-      <h2 class="font-display text-2xl font-bold">మీ Requirement</h2>
-      <p class="text-xs text-slate-600 mt-1 mb-4">మీకు సరైన options suggest చేయడానికి ఈ details తెలియజేయండి.</p>
-      <form id="req" class="space-y-3 text-sm">
-        <select name="t" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
-          <option value="">Requirement ఎంచుకోండి</option>
-          <option>Plot</option><option>Flat</option><option>Villa</option>
-        </select>
-        <select id="bhkl" name="b" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
-          <option>2BHK</option><option>3BHK</option>
-        </select>
-        <input name="bud" placeholder="Budget (ఉదా: 40 లక్షలు)" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
-        <input name="a" placeholder="Interested Area (ఉదా: SK University)" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
-        <select name="w" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
-          <option value="">ఎప్పట్లో కొనాలనుకుంటున్నారు?</option>
-          <option>వెంటనే</option><option>1–3 నెలల్లో</option><option>3–6 నెలల్లో</option><option>6 నెలల తర్వాత</option>
-        </select>
-        <button class="btn-shine w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
-      </form>
-    </div>
+  <!-- 4. REQUIREMENT FORM (Sends directly to WhatsApp) -->
+  <section id="requirement" class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <div class="rv glass-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <h2 class="font-display text-3xl font-bold text-slate-900">Share Your Requirement</h2>
+        <p class="text-slate-600 text-sm mt-1">మీకు కావాల్సిన Property వివరాలు పంపండి — వెంటనే WhatsApp లో కలుద్దాం.</p>
+      </div>
 
-    <div class="rv glass-card rounded-3xl p-6">
-      <h2 class="font-display text-2xl font-bold">Site Visit Book చేయండి</h2>
-      <p class="text-xs text-slate-600 mt-1 mb-4">మీకు అనుకూలమైన తేదీని ఎంచుకోండి.</p>
-      <form id="visit" class="space-y-3 text-sm">
-        <input id="nm" placeholder="మీ పేరు" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
-        <select id="pr" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
-          <option>Rudrampeta Duplex Villa</option>
-          <option>SK University Project</option>
-          <option>Vadiyam Peta Plots</option>
+      <form id="reqForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input id="reqName" type="text" required placeholder="Your Name / మీ పేరు"
+               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <input id="reqPhone" type="tel" required placeholder="Phone Number / ఫోన్ నంబర్"
+               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <select id="reqType"
+                class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="Open Plot">Open Plot</option>
+          <option value="3BHK Duplex Villa">3BHK Duplex Villa</option>
+          <option value="2BHK Independent House">2BHK Independent House</option>
+          <option value="Apartment">Apartment (2BHK / 3BHK)</option>
+          <option value="Interiors">Modern Interiors</option>
         </select>
-        <input id="dt" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
-        <button class="btn-shine w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
+        <input id="reqBudget" type="text" placeholder="Budget (e.g. ₹25L - ₹99L)"
+               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        <textarea id="reqMsg" rows="3" placeholder="Preferred Location or Notes (e.g. NH-44, SK University, East Facing)"
+                  class="sm:col-span-2 w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+
+        <button type="submit"
+                class="btn-shine sm:col-span-2 w-full py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
+          Send Requirement on WhatsApp →
+        </button>
       </form>
     </div>
   </section>
 
-  <!-- 5. SOCIALS & ABOUT -->
-  <section id="about" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-5">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="rv glass-card rounded-3xl p-6 text-center spring-hover">
-        <h3 class="font-display text-xl font-bold">YouTube Channel</h3>
-        <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ home tours, కొత్త ప్రాజెక్ట్ videos మా channel లో చూడండి.</p>
-        <a href="https://youtube.com/@anantapurprimeproperties-hu3oi" target="_blank" rel="noopener"
-           class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-red-600">▶ Subscribe చేయండి</a>
+  <!-- 5. ABOUT SECTION -->
+  <section id="about" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="rv glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3">
+          About Us
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Trusted Real Estate Guidance in Anantapur</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+          With a decade of local market experience, <strong>Anantapur Prime Properties</strong> helps families and investors find clear-title, AHUDA &amp; RERA approved open plots, duplex villas, independent houses, and apartments across Anantapur's fastest-growing corridors.
+        </p>
       </div>
-      <div class="rv glass-card rounded-3xl p-6 text-center spring-hover">
-        <h3 class="font-display text-xl font-bold">Instagram Page</h3>
-        <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ reels, కొత్త listings కోసం follow అవ్వండి.</p>
-        <a href="https://www.instagram.com/anantapur_prime_properties" target="_blank" rel="noopener"
-           class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-pink-600 to-purple-600">Follow చేయండి</a>
+      <div class="grid grid-cols-2 gap-4 text-center">
+        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
+          <div class="font-display text-3xl font-bold text-sky-700">10+</div>
+          <div class="text-xs font-semibold text-slate-600 mt-1">Years Experience</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
+          <div class="font-display text-3xl font-bold text-sky-700">100%</div>
+          <div class="text-xs font-semibold text-slate-600 mt-1">Clear Title Guidance</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
+          <div class="font-display text-3xl font-bold text-sky-700">AHUDA</div>
+          <div class="text-xs font-semibold text-slate-600 mt-1">Approved Layouts</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
+          <div class="font-display text-3xl font-bold text-sky-700">End-to-End</div>
+          <div class="text-xs font-semibold text-slate-600 mt-1">Site Visit &amp; Registration</div>
+        </div>
       </div>
-    </div>
-
-    <div class="rv glass-card rounded-3xl p-6 text-center">
-      <h2 class="font-display text-2xl font-bold">మా గురించి</h2>
-      <p class="text-sm text-slate-700 mt-2 max-w-3xl mx-auto leading-relaxed">
-        రియల్ ఎస్టేట్‌లో <b>10 ఏళ్ల అనుభవం</b>. <b>Anantapur Prime Properties</b> అనంతపురంలో ప్లాట్లు, ఇళ్లు, Duplex Villas కొనాలనుకునే వారికి సహాయం చేస్తుంది. మీ budget, అవసరానికి తగిన property చూపించడం, site visit ఏర్పాటు చేయడం, documents వివరాలు తెలియజేయడం మా పని. ఇంటీరియర్ పనులు కూడా చేయిస్తాం.
-      </p>
     </div>
   </section>
 
-  <!-- 6. FOOTER -->
-  <footer id="contact" class="mt-10 bg-slate-900 text-white py-10 px-4 text-center rounded-t-[32px]">
-    <img src="img7.jpg" alt="Anantapur Prime Properties" class="w-40 mx-auto rounded-2xl mb-3" />
-    <p class="font-display italic text-xl text-sky-300">Your Dream, Our Priority.</p>
-    <p class="text-sm text-slate-300 mt-2">📍 Anantapur, Andhra Pradesh • <a href="tel:+918074270701" class="underline">+91 80742 70701</a></p>
-    <p class="text-xs text-slate-500 mt-4">© 2027 Anantapur Prime Properties. All rights reserved.</p>
-  </footer>
+  <!-- 6. CONTACT & FOOTER -->
+  <section id="contact" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-20">
+    <div class="rv glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Book a Free Site Visit Today</h2>
+        <p class="text-slate-600 text-sm mt-1">📍 Anantapur, Andhra Pradesh • Open Daily 9:00 AM – 8:00 PM</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="tel:+918074270701"
+           class="px-5 py-3 rounded-full text-sm font-bold text-slate-800 bg-white border border-slate-200 shadow-sm spring-hover">
+          📞 +91 80742 70701
+        </a>
+        <a href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20to%20book%20a%20site%20visit" target="_blank" rel="noopener"
+           class="btn-shine px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-green-600 shadow-md spring-hover">
+          WhatsApp Site Visit →
+        </a>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-500 mt-8">© <span id="yr"></span> Anantapur Prime Properties. All rights reserved.</p>
+  </section>
 
-  <a class="fab" aria-label="Chat on WhatsApp" href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20property%20details" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 fill-none stroke-white stroke-2">
-      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8c0 4 3 7 7 7"/>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
     </svg>
   </a>
 
   <script>
-    // Top scroll progress bar
+    // Footer Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Scroll Progress Bar
     const scrollBar = document.getElementById('scrollBar');
-    addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      scrollBar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      scrollBar.style.transform = `scaleX(${pct})`;
     }, { passive: true });
 
-    // Rotating word under hero headline
-    const words = ['Duplex Villas', 'Open Plots', 'Independent Houses', 'Apartments', 'Interiors'];
-    const rotWord = document.getElementById('rotWord');
-    let wi = 1;
-    setInterval(() => {
-      rotWord.innerHTML = '✨ <b>' + words[wi++ % words.length] + '</b>';
-    }, 2200);
-
-    // Scroll reveal animation
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => {
-        es.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.rv').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-    }
-
-    // Mobile menu
+    // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
-    menuToggle.onclick = () => mobileMenu.classList.toggle('hidden');
-    document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link =>
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+    );
 
-    // Video sound toggle
-    const sndBtn = document.getElementById('sndBtn');
+    // Rotating Hero Word
+    const words = ['Duplex Villas', 'Open Plots', 'Independent Houses', 'Apartments', 'Modern Interiors'];
+    let wi = 0;
+    const rotWord = document.getElementById('rotWord');
+    setInterval(() => {
+      wi = (wi + 1) % words.length;
+      rotWord.innerHTML = `✨ <b>${words[wi]}</b>`;
+    }, 2400);
+
+    // Hero Video Sound Toggle
     const heroVid = document.getElementById('heroVid');
-    if (sndBtn && heroVid) {
-      sndBtn.onclick = () => {
+    const sndBtn = document.getElementById('sndBtn');
+    if (sndBtn) {
+      sndBtn.addEventListener('click', () => {
+        if (!heroVid || !document.body.contains(heroVid)) return;
         heroVid.muted = !heroVid.muted;
-        heroVid.play().catch(() => {});
         sndBtn.textContent = heroVid.muted ? '🔇' : '🔊';
-      };
+      });
     }
 
-    // Filter chips
+    // Scroll Reveal Observer
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    // 16:9 Swipeable Card Galleries + Live Number Counter
+    document.querySelectorAll('.pic').forEach(box => {
+      const raw = box.dataset.imgs || box.dataset.old || 'img4.jpg';
+      const imgs = raw.split(',').map(s => s.trim()).filter(Boolean);
+      const key = box.dataset.key || 'Property';
+
+      const gal = document.createElement('div');
+      gal.className = 'gal';
+
+      imgs.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${key} photo ${i + 1}`;
+        img.loading = i === 0 ? 'eager' : 'lazy';
+        gal.appendChild(img);
+      });
+      box.appendChild(gal);
+
+      if (imgs.length > 1) {
+        const badge = document.createElement('span');
+        badge.className = 'gal-badge';
+        badge.textContent = `1 / ${imgs.length}`;
+        box.appendChild(badge);
+
+        const prev = document.createElement('button');
+        prev.type = 'button';
+        prev.className = 'gal-btn left-2.5';
+        prev.setAttribute('aria-label', 'Previous image');
+        prev.textContent = '‹';
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'gal-btn right-2.5';
+        next.setAttribute('aria-label', 'Next image');
+        next.textContent = '›';
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'gal-dots';
+        const dots = imgs.map((_, i) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.setAttribute('aria-label', `Go to image ${i + 1}`);
+          if (i === 0) d.classList.add('active');
+          d.addEventListener('click', () => {
+            gal.scrollTo({ left: i * gal.clientWidth, behavior: 'smooth' });
+          });
+          dotsWrap.appendChild(d);
+          return d;
+        });
+
+        const syncIndex = () => {
+          const idx = Math.min(
+            imgs.length - 1,
+            Math.max(0, Math.round(gal.scrollLeft / (gal.clientWidth || 1)))
+          );
+          badge.textContent = `${idx + 1} / ${imgs.length}`;
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        };
+
+        prev.addEventListener('click', () => {
+          const cur = Math.round(gal.scrollLeft / (gal.clientWidth || 1));
+          const target = (cur - 1 + imgs.length) % imgs.length;
+          gal.scrollTo({ left: target * gal.clientWidth, behavior: 'smooth' });
+        });
+        next.addEventListener('click', () => {
+          const cur = Math.round(gal.scrollLeft / (gal.clientWidth || 1));
+          const target = (cur + 1) % imgs.length;
+          gal.scrollTo({ left: target * gal.clientWidth, behavior: 'smooth' });
+        });
+
+        gal.addEventListener('scroll', syncIndex, { passive: true });
+        box.appendChild(prev);
+        box.appendChild(next);
+        box.appendChild(dotsWrap);
+      }
+    });
+
+    // Category Filter Chips
     const chips = document.querySelectorAll('#chips button');
     const cards = document.querySelectorAll('#grid article');
-    const none = document.getElementById('none');
     chips.forEach(btn => {
-      btn.onclick = () => {
-        const f = btn.dataset.f;
-        let count = 0;
-        chips.forEach(c => c.classList.toggle('chip-on', c === btn));
+      btn.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('chip-on'));
+        btn.classList.add('chip-on');
+        const filter = btn.dataset.f;
         cards.forEach(card => {
-          const ok = f === 'all' || card.dataset.c.split(' ').includes(f);
-          card.style.display = ok ? '' : 'none';
-          if (ok) count++;
+          const cats = (card.dataset.c || '').split(' ');
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
         });
-        none.classList.toggle('hidden', count > 0);
-      };
+      });
     });
 
-    // Multi-photo galleries
-    document.querySelectorAll('.pic').forEach(box => {
-      const key = box.dataset.key, old = box.dataset.old;
-      const g = document.createElement('div');
-      g.className = 'gal';
-      const first = new Image();
-      first.alt = key + ' photo';
-      first.src = key + '1.jpg';
-      first.onerror = () => { first.onerror = () => first.remove(); first.src = old; };
-      g.appendChild(first);
-      for (let n = 2; n <= 5; n++) {
-        const img = new Image();
-        img.alt = key + ' photo ' + n;
-        img.src = key + n + '.jpg';
-        img.onerror = () => img.remove();
-        g.appendChild(img);
-      }
-      box.appendChild(g);
+    // Requirement Form -> WhatsApp
+    document.getElementById('reqForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reqName').value.trim();
+      const phone = document.getElementById('reqPhone').value.trim();
+      const type = document.getElementById('reqType').value;
+      const budget = document.getElementById('reqBudget').value.trim() || 'Not specified';
+      const msg = document.getElementById('reqMsg').value.trim() || 'Please share matching options.';
+      const text = `Hi, I am ${name} (${phone}).%0ALooking for: ${type}%0ABudget: ${budget}%0ANotes: ${msg}`;
+      window.open(`https://wa.me/918074270701?text=${text}`, '_blank', 'noopener');
     });
-
-    // Forms to WhatsApp
-    const req = document.getElementById('req'), bhkl = document.getElementById('bhkl');
-    req.elements.t.onchange = () => { bhkl.style.display = req.elements.t.value === 'Plot' ? 'none' : ''; };
-    req.onsubmit = e => {
-      e.preventDefault();
-      const el = req.elements;
-      const msg = '*Requirement:* ' + el.t.value + (el.t.value === 'Plot' ? '' : '\n*BHK:* ' + el.b.value) + '\n*Budget:* ' + el.bud.value + '\n*Interested Area:* ' + el.a.value + '\n*Timeline:* ' + el.w.value;
-      window.open('https://wa.me/918074270701?text=' + encodeURIComponent(msg), '_blank');
-    };
-    document.getElementById('visit').onsubmit = e => {
-      e.preventDefault();
-      const msg = 'Site visit: ' + document.getElementById('nm').value + ', ' + document.getElementById('pr').value + ', ' + document.getElementById('dt').value;
-      window.open('https://wa.me/918074270701?text=' + encodeURIComponent(msg), '_blank');
-    };
   </script>
 </body>
 </html>
