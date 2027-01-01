@@ -25,41 +25,71 @@
     }
     .font-display { font-family: 'Playfair Display', Georgia, serif; }
     .navbar-glass {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
       border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
     @keyframes springWord {
-      0% { opacity: 0; transform: translateY(24px) scale(0.88); }
-      58% { opacity: 1; transform: translateY(-6px) scale(1.03); }
+      0% { opacity: 0; transform: translateY(22px) scale(0.9); }
+      60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .spring-word { display: inline-block; opacity: 0; animation: springWord 0.75s var(--spring) forwards; }
-    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-    @keyframes floatMid { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(1.5deg)} }
+    .spring-word { display: inline-block; animation: springWord 0.7s var(--spring) both; }
+    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    @keyframes floatMid { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-7px) rotate(1.5deg)} }
     .anim-float-slow { animation: floatSlow 5.6s ease-in-out infinite; }
     .anim-float-mid { animation: floatMid 4.5s ease-in-out infinite; }
+
     .mini-drop {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.98) 0%, rgba(224,242,254,.62) 28%, rgba(125,211,252,.25) 62%, rgba(255,255,255,.88) 90%, rgba(148,163,184,.35) 100%);
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 15;
+      background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.98) 0%, rgba(224,242,254,.65) 30%, rgba(125,211,252,.25) 65%, rgba(255,255,255,.9) 92%);
       border: 1px solid rgba(255,255,255,.95);
       box-shadow: 0 10px 20px -6px rgba(15,23,42,.2), inset -3px -4px 8px rgba(14,165,233,.22), inset 3px 3px 7px rgba(255,255,255,.96);
     }
-    .mini-drop::after {
-      content: ''; position: absolute; top: 18%; left: 22%; width: 30%; height: 18%;
-      border-radius: 50%; background: rgba(255,255,255,.96); transform: rotate(-30deg);
+
+    /* Shape 2 Organic Pebble Liquid Glass Frame (NO foreignObject!) */
+    .pebble-box {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 600 / 540;
+      margin: 0 auto;
     }
+    .pebble-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%;
+      overflow: hidden;
+      border: 6px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 24px 50px -18px rgba(2, 132, 199, 0.35),
+        inset 0 0 0 3px rgba(125, 211, 252, 0.55),
+        inset 0 14px 28px rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, #bae6fd, #e0f2fe);
+    }
+    .pebble-media img,
+    .pebble-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pebble-media img { z-index: 1; }
+    .pebble-media video { z-index: 2; }
+
     .spring-hover { transition: transform 0.3s var(--spring), box-shadow 0.3s ease; }
     .spring-hover:hover { transform: translateY(-5px) scale(1.015); }
-    .pebble-wrapper { position: relative; width: 100%; max-width: 560px; aspect-ratio: 600 / 540; margin: 0 auto; }
     .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .gal::-webkit-scrollbar { display: none; }
     .gal img { flex: 0 0 100%; width: 100%; aspect-ratio: 4/3; object-fit: cover; scroll-snap-align: start; background: #e2e8f0; }
@@ -73,7 +103,7 @@
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-sky-900">
 
-  <!-- 1. SINGLE FIXED FROSTED NAVBAR (No Duplicate Header) -->
+  <!-- 1. SINGLE FIXED FROSTED NAVBAR -->
   <header class="navbar-glass fixed top-0 left-0 right-0 z-50 h-[68px]">
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       <a href="#home" class="flex items-center gap-2.5 shrink-0">
@@ -106,10 +136,321 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden absolute top-[68px] left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xl px-4 py-3 space-y-1">
       <a href="#home" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Home</a>
       <a href="#properties" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Projects</a>
       <a href="#requirement" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Requirement</a>
       <a href="#about" class="mobile-link block px-4 py-2 rounded-xl font-semibold">About</a>
-      <a href="#contact" class="mobile-link block px-4 py-2 rounded-xl
+      <a href="#contact" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO WITH LIQUID GLASS ORGANIC PEBBLE -->
+  <section id="home" class="pt-[88px] pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+      <div class="text-center lg:text-left space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-sky-200 text-[11px] font-bold tracking-[0.14em] text-sky-700 uppercase">
+          <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+          Real Estate in Anantapur
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 leading-[1.08]">
+          <span class="spring-word" style="animation-delay:.06s">Find</span>
+          <span class="spring-word" style="animation-delay:.12s">Your</span>
+          <span class="spring-word" style="animation-delay:.18s">Dream</span><br class="hidden sm:block" />
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.26s">Property</span>
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.34s">in Anantapur</span>
+        </h1>
+
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto lg:mx-0">
+          Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across prime locations in Anantapur.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <a href="https://wa.me/918074270701?text=Please%20share%20available%20properties" target="_blank" rel="noopener"
+             class="px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
+            Chat on WhatsApp →
+          </a>
+          <a href="tel:+918074270701"
+             class="px-6 py-3 rounded-full text-sm font-semibold text-slate-800 bg-white/90 border border-slate-200 shadow spring-hover">
+            📞 +91 80742 70701
+          </a>
+        </div>
+      </div>
+
+      <!-- Liquid Glass Pebble Showcase -->
+      <div class="relative flex items-center justify-center">
+        <div class="pebble-box">
+          <div class="mini-drop anim-float-mid" style="top:3%;left:10%;width:38px;height:38px;"></div>
+          <div class="mini-drop anim-float-slow" style="bottom:5%;right:4%;width:44px;height:44px;"></div>
+
+          <div class="pebble-media anim-float-slow">
+            <img src="img4.jpg" alt="Anantapur Prime Properties" />
+            <video id="heroVid" src="welcome.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+          </div>
+
+          <button type="button" id="sndBtn" aria-label="Toggle video sound"
+                  class="glass-card absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center text-lg shadow-lg z-20">
+            🔇
+          </button>
+
+          <div class="glass-card anim-float-mid rounded-2xl px-3.5 py-2 absolute top-3 right-0 sm:top-5 sm:right-2 z-20">
+            <div class="text-xs font-extrabold text-sky-700">AHUDA Approved</div>
+            <div class="text-[11px] text-slate-600">10 Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-3xl p-4 sm:p-5 mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm font-bold text-slate-800">
+      <div>🏡 AHUDA Approved</div>
+      <div>🛡️ Ready for Registration</div>
+      <div>📍 Prime Locations</div>
+      <div>⭐ Trusted Partner</div>
+    </div>
+  </section>
+
+  <!-- 3. PROJECTS SECTION -->
+  <section id="properties" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-6">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Our Projects</h2>
+      <p class="text-slate-600 text-sm mt-1">Property రకం ఎంచుకోండి.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="chips">
+      <button type="button" data-f="all" class="chip-on px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">All</button>
+      <button type="button" data-f="plots" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Plots</button>
+      <button type="button" data-f="villas" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Villas &amp; Houses</button>
+      <button type="button" data-f="apartment" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Apartments</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="grid">
+      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="villas">
+        <div class="relative pic" data-key="duplex" data-old="img4.jpg">
+          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Duplex Villa</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display text-xl font-bold">3BHK Duplex Villas</h3>
+          <p class="text-xs text-slate-600 mt-1">📍 Rudrampeta, NH-44, Near Sakshi Office</p>
+          <div class="flex justify-between text-xs font-semibold text-slate-700 mt-3 pb-3 border-b border-slate-200">
+            <span>East &amp; West Facing</span>
+            <span>AHUDA &amp; RERA</span>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <b class="font-display text-2xl text-sky-700">₹99 Lakhs*</b>
+            <a target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%203BHK%20Duplex%20Villas"
+               class="w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold">→</a>
+          </div>
+          <details class="text-xs text-slate-600 mt-3">
+            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
+            <p class="mt-2 leading-relaxed">
+              ✨ Premium Living in the Heart of Anantapur<br>
+              💰 Launching Price: ₹99 Lakhs<br>
+              🏊 Swimming Pool • 🏋️ Gym • 🧘 Yoga Hall • 🎉 Banquet Hall<br>
+              🏸 Shuttle Court • 🎮 Indoor Games • 👶 Children’s Play Area<br>
+              💇 Ladies Spa &amp; Salon • 🛒 Departmental Store
+            </p>
+          </details>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots villas">
+        <div class="relative pic" data-key="sk" data-old="img6.jpg">
+          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Plots &amp; Houses</span>
+        </div>
+        <div class="p-5">
+          <small class="text-emerald-700 font-bold text-xs">Newly Launched</small>
+          <h3 class="font-display text-xl font-bold mt-0.5">Premium Plots &amp; 2BHK Independent Houses</h3>
+          <p class="text-xs text-slate-600 mt-1">📍 SK University దగ్గర, అనంతపురం</p>
+          <p class="text-xs font-bold text-slate-800 mt-2">36 ఎకరాల Gated Community • AHUDA Approved</p>
+          <a href="https://wa.me/918074270701?text=SK%20University%20project%20details%20please" target="_blank" rel="noopener"
+             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
+          <details class="text-xs text-slate-600 mt-3">
+            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
+            <p class="mt-2 leading-relaxed">
+              🌳 36 ఎకరాల 100% Gated Community<br>
+              ✅ AHUDA Approved | Spot Registration రెడీ!<br>
+              🏢 5,200 sft Clubhouse • Swimming Pool • Gym • Banquet Hall<br>
+              🛣️ 60 ft Approach Road, 40 &amp; 30 ft Internal Roads<br>
+              🔒 24/7 Security • Parks &amp; Avenue Plantation
+            </p>
+          </details>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots">
+        <div class="relative pic" data-key="vadiyam" data-old="img4.jpg">
+          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Open Plots</span>
+        </div>
+        <div class="p-5">
+          <small class="text-emerald-700 font-bold text-xs">All Developments Completed</small>
+          <h3 class="font-display text-xl font-bold mt-0.5">Residential Plots near Vadiyam Peta, NH-44</h3>
+          <p class="text-xs text-slate-600 mt-1">📍 Vadiyam Peta, NH-44</p>
+          <p class="text-xs font-bold text-slate-800 mt-2">Plot Sizes: 3.44 &amp; 6.88 Cents</p>
+          <a href="https://wa.me/918074270701?text=Vadiyam%20Peta%20plot%20details%20please" target="_blank" rel="noopener"
+             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
+          <details class="text-xs text-slate-600 mt-3">
+            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
+            <p class="mt-2 leading-relaxed">
+              🌳 Avenue Plantation • 🛣️ 40 ft BT Roads<br>
+              💧 Water &amp; Electricity connections ready<br>
+              🛝 Play Area • 💡 Street Lights • 🚰 Proper Drainage<br>
+              🛢️ Overhead Water Tank • 🏛️ Entrance Arch
+            </p>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <p id="none" class="text-center text-sm mt-6 hidden">
+      Apartment వివరాల కోసం <a class="text-sky-700 font-bold underline" href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener">WhatsApp చేయండి</a>.
+    </p>
+    <p class="text-center text-xs text-slate-500 mt-4">*Prices subject to change. Images are illustrative. Verify approvals and documents before booking.</p>
+  </section>
+
+  <!-- 4. FORMS -->
+  <section id="requirement" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="glass-card rounded-3xl p-6">
+      <h2 class="font-display text-2xl font-bold">మీ Requirement</h2>
+      <p class="text-xs text-slate-600 mt-1 mb-4">మీకు సరైన options suggest చేయడానికి ఈ details తెలియజేయండి.</p>
+      <form id="req" class="space-y-3 text-sm">
+        <select name="t" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
+          <option value="">Requirement ఎంచుకోండి</option>
+          <option>Plot</option><option>Flat</option><option>Villa</option>
+        </select>
+        <select id="bhkl" name="b" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
+          <option>2BHK</option><option>3BHK</option>
+        </select>
+        <input name="bud" placeholder="Budget (ఉదా: 40 లక్షలు)" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
+        <input name="a" placeholder="Interested Area (ఉదా: SK University)" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
+        <select name="w" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
+          <option value="">ఎప్పట్లో కొనాలనుకుంటున్నారు?</option>
+          <option>వెంటనే</option><option>1–3 నెలల్లో</option><option>3–6 నెలల్లో</option><option>6 నెలల తర్వాత</option>
+        </select>
+        <button class="w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
+      </form>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6">
+      <h2 class="font-display text-2xl font-bold">Site Visit Book చేయండి</h2>
+      <p class="text-xs text-slate-600 mt-1 mb-4">మీకు అనుకూలమైన తేదీని ఎంచుకోండి.</p>
+      <form id="visit" class="space-y-3 text-sm">
+        <input id="nm" placeholder="మీ పేరు" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
+        <select id="pr" class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200">
+          <option>Rudrampeta Duplex Villa</option>
+          <option>SK University Project</option>
+          <option>Vadiyam Peta Plots</option>
+        </select>
+        <input id="dt" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200" />
+        <button class="w-full py-3 rounded-full font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700">WhatsApp లో పంపండి</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. SOCIALS & ABOUT -->
+  <section id="about" class="py-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="glass-card rounded-3xl p-6 text-center">
+        <h3 class="font-display text-xl font-bold">YouTube Channel</h3>
+        <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ home tours, కొత్త ప్రాజెక్ట్ videos మా channel లో చూడండి.</p>
+        <a href="https://youtube.com/@anantapurprimeproperties-hu3oi" target="_blank" rel="noopener"
+           class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-red-600">▶ Subscribe చేయండి</a>
+      </div>
+      <div class="glass-card rounded-3xl p-6 text-center">
+        <h3 class="font-display text-xl font-bold">Instagram Page</h3>
+        <p class="text-xs text-slate-600 mt-1 mb-3">ప్రాపర్టీ reels, కొత్త listings కోసం follow అవ్వండి.</p>
+        <a href="https://www.instagram.com/anantapur_prime_properties" target="_blank" rel="noopener"
+           class="inline-block px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-pink-600 to-purple-600">Follow చేయండి</a>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 text-center">
+      <h2 class="font-display text-2xl font-bold">మా గురించి</h2>
+      <p class="text-sm text-slate-700 mt-2 max-w-3xl mx-auto leading-relaxed">
+        రియల్ ఎస్టేట్‌లో <b>10 ఏళ్ల అనుభవం</b>. <b>Anantapur Prime Properties</b> అనంతపురంలో ప్లాట్లు, ఇళ్లు, Duplex Villas కొనాలనుకునే వారికి సహాయం చేస్తుంది. మీ budget, అవసరానికి తగిన property చూపించడం, site visit ఏర్పాటు చేయడం, documents వివరాలు తెలియజేయడం మా పని. ఇంటీరియర్ పనులు కూడా చేయిస్తాం.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer id="contact" class="mt-10 bg-slate-900 text-white py-10 px-4 text-center rounded-t-[32px]">
+    <img src="img7.jpg" alt="Anantapur Prime Properties" class="w-40 mx-auto rounded-2xl mb-3" />
+    <p class="font-display italic text-xl text-sky-300">Your Dream, Our Priority.</p>
+    <p class="text-sm text-slate-300 mt-2">📍 Anantapur, Andhra Pradesh • <a href="tel:+918074270701" class="underline">+91 80742 70701</a></p>
+    <p class="text-xs text-slate-500 mt-4">© 2027 Anantapur Prime Properties. All rights reserved.</p>
+  </footer>
+
+  <a class="fab" aria-label="Chat on WhatsApp" href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20property%20details" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" class="w-8 h-8 fill-none stroke-white stroke-2">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8c0 4 3 7 7 7"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.onclick = () => mobileMenu.classList.toggle('hidden');
+    document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+    const sndBtn = document.getElementById('sndBtn');
+    const heroVid = document.getElementById('heroVid');
+    if (sndBtn && heroVid) {
+      sndBtn.onclick = () => {
+        heroVid.muted = !heroVid.muted;
+        heroVid.play().catch(() => {});
+        sndBtn.textContent = heroVid.muted ? '🔇' : '🔊';
+      };
+    }
+
+    const chips = document.querySelectorAll('#chips button');
+    const cards = document.querySelectorAll('#grid article');
+    const none = document.getElementById('none');
+    chips.forEach(btn => {
+      btn.onclick = () => {
+        const f = btn.dataset.f;
+        let count = 0;
+        chips.forEach(c => c.classList.toggle('chip-on', c === btn));
+        cards.forEach(card => {
+          const ok = f === 'all' || card.dataset.c.split(' ').includes(f);
+          card.style.display = ok ? '' : 'none';
+          if (ok) count++;
+        });
+        none.classList.toggle('hidden', count > 0);
+      };
+    });
+
+    document.querySelectorAll('.pic').forEach(box => {
+      const key = box.dataset.key, old = box.dataset.old;
+      const g = document.createElement('div');
+      g.className = 'gal';
+      const first = new Image();
+      first.alt = key + ' photo';
+      first.src = key + '1.jpg';
+      first.onerror = () => { first.onerror = () => first.remove(); first.src = old; };
+      g.appendChild(first);
+      for (let n = 2; n <= 5; n++) {
+        const img = new Image();
+        img.alt = key + ' photo ' + n;
+        img.src = key + n + '.jpg';
+        img.onerror = () => img.remove();
+        g.appendChild(img);
+      }
+      box.appendChild(g);
+    });
+
+    const req = document.getElementById('req'), bhkl = document.getElementById('bhkl');
+    req.elements.t.onchange = () => { bhkl.style.display = req.elements.t.value === 'Plot' ? 'none' : ''; };
+    req.onsubmit = e => {
+      e.preventDefault();
+      const el = req.elements;
+      const msg = '*Requirement:* ' + el.t.value + (el.t.value === 'Plot' ? '' : '\n*BHK:* ' + el.b.value) + '\n*Budget:* ' + el.bud.value + '\n*Interested Area:* ' + el.a.value + '\n*Timeline:* ' + el.w.value;
+      window.open('https://wa.me/918074270701?text=' + encodeURIComponent(msg), '_blank');
+    };
+    document.getElementById('visit').onsubmit = e => {
+      e.preventDefault();
+      const msg = 'Site visit: ' + document.getElementById('nm').value + ', ' + document.getElementById('pr').value + ', ' + document.getElementById('dt').value;
+      window.open('https://wa.me/918074270701?text=' + encodeURIComponent(msg), '_blank');
+    };
+  </script>
+</body>
+</html>
