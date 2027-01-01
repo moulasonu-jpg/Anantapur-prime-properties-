@@ -3,33 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anantapur Prime Properties</title>
-  <link rel="icon" href="img1.jpg" />
+  <title>Anantapur Prime Properties — Liquid Glass Luxury Real Estate</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --brand-blue: #404f7f;
-      --brand-terra: #b27054;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 86px;
     }
 
     body {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 0% 10%, #d9e8dc 0%, transparent 42%),
-        radial-gradient(circle at 100% 25%, #e0f2fe 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, #f1e3c2 0%, transparent 42%),
-        #f7f5ef;
-      color: #0f2027;
+        radial-gradient(circle at 0% 0%, #e0f2fe 0%, transparent 42%),
+        radial-gradient(circle at 100% 18%, #f0f9ff 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, #e0f2fe 0%, transparent 40%),
+        #f8fafc;
+      color: #0f172a;
       overflow-x: hidden;
     }
 
@@ -37,93 +35,60 @@
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    /* Scroll Progress Bar */
-    #bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, #0284c7, #1d7a4d, #d9b86a);
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      z-index: 120;
-    }
-
-    /* Splash Screen */
-    .splash {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: #ffffff;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      animation: splashOut 0.55s ease 1.2s forwards;
-    }
-    .splash img {
-      width: min(240px, 68vw);
-      border-radius: 24px;
-      animation: splashPop 0.75s var(--spring) both;
-    }
-    @keyframes splashPop {
-      from { opacity: 0; transform: scale(0.78); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes splashOut {
-      to { opacity: 0; visibility: hidden; }
-    }
-
-    /* Fixed Frosted Navbar (Zero Mobile Overlap) */
+    /* Fixed Frosted Navbar */
     .navbar-glass {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border-bottom: 1px solid rgba(15, 32, 39, 0.08);
-    }
-
-    /* Liquid Glass Card */
-    .glass-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        0 16px 40px -16px rgba(15, 32, 39, 0.16);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     /* Bouncy Staggered Headline Words */
     @keyframes springWord {
-      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
-      58% { opacity: 1; transform: translateY(-7px) scale(1.04); }
-      82% { transform: translateY(2px) scale(0.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.86);
+      }
+      58% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.04);
+      }
+      80% {
+        transform: translateY(2px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
+
     .spring-word {
       display: inline-block;
       opacity: 0;
       animation: springWord 0.8s var(--spring) forwards;
     }
 
-    /* Floating Animations */
+    /* Gentle Floating Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
+
     @keyframes floatMid {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
     }
+
     @keyframes floatBubble {
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-11px) scale(1.06); }
     }
+
     .anim-float-slow { animation: floatSlow 5.6s ease-in-out infinite; }
-    .anim-float-mid { animation: floatMid 4.6s ease-in-out infinite; }
+    .anim-float-mid { animation: floatMid 4.5s ease-in-out infinite; }
     .anim-float-bubble { animation: floatBubble 5.1s ease-in-out infinite; }
 
-    /* 3D Mini Liquid Glass Water Droplets */
+    /* Realistic 3D Mini Liquid Glass Droplets */
     .mini-drop {
       position: absolute;
       border-radius: 50%;
@@ -141,6 +106,7 @@
         inset 3px 3px 7px rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(4px);
     }
+
     .mini-drop::after {
       content: '';
       position: absolute;
@@ -153,132 +119,92 @@
       transform: rotate(-30deg);
     }
 
-    /* Zero-Crop Shape 2 Pebble Wrapper */
+    /* Spring Bounce Hover */
+    .spring-hover {
+      transition: transform 0.32s var(--spring), box-shadow 0.32s ease;
+    }
+
+    .spring-hover:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    /* Frosted Card Glass */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 40px -16px rgba(15, 23, 42, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    /* SVG Pebble Responsive Wrapper */
     .pebble-wrapper {
       position: relative;
       width: 100%;
       max-width: 560px;
+      height: auto;
       aspect-ratio: 600 / 540;
       margin: 0 auto;
     }
 
-    .spring-hover {
-      transition: transform 0.32s var(--spring), box-shadow 0.32s ease;
-    }
-    .spring-hover:hover {
-      transform: translateY(-5px) scale(1.015);
-    }
-
-    /* Marquee Ticker */
-    .mq {
-      overflow: hidden;
-      padding: 10px 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #082e1f, #0f4a31, #082e1f);
-      color: #f0d58a;
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px -12px rgba(8, 46, 31, 0.45);
-    }
-    .mq div {
-      display: inline-flex;
-      animation: mqScroll 20s linear infinite;
-    }
-    .mq span { padding-right: 32px; }
-    @keyframes mqScroll {
-      to { transform: translateX(-50%); }
+    /* Heart Button Pop */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.35); }
+      100% { transform: scale(1); }
     }
 
-    /* Multi-photo Gallery Strip */
-    .gal {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 6px;
-      border-radius: 18px;
-      scrollbar-width: none;
-      overscroll-behavior-x: contain;
-    }
-    .gal::-webkit-scrollbar { display: none; }
-    .gal img {
-      flex: 0 0 100%;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      scroll-snap-align: start;
-      border-radius: 14px;
-      background: #0f201a;
-    }
-    .gal:empty { display: none; }
-
-    /* Filter Chips */
-    .chip-btn.on {
-      background: linear-gradient(135deg, #155c3b, #082e1f);
-      color: #ffffff;
-      border-color: #d9b86a;
-      box-shadow: 0 8px 20px -8px rgba(8, 46, 31, 0.5);
+    .heart-pop {
+      animation: heartPop 0.35s var(--spring);
     }
 
-    /* Floating WhatsApp FAB */
-    @keyframes waPing {
-      0% { box-shadow: 0 0 0 0 rgba(31, 180, 87, 0.65); }
-      100% { box-shadow: 0 0 0 18px rgba(31, 180, 87, 0); }
-    }
-    .fab-wa {
-      animation: waPing 1.9s infinite;
-    }
-
+    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
-      .splash, .spring-word, .anim-float-slow, .anim-float-mid, .anim-float-bubble, .mq div, .fab-wa {
-        animation: none !important;
-        opacity: 1 !important;
-      }
+      .spring-word { opacity: 1; animation: none; }
+      .anim-float-slow, .anim-float-mid, .anim-float-bubble { animation: none; }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-sky-900">
 
-  <!-- Scroll Progress Bar -->
-  <div id="bar" aria-hidden="true"></div>
-
-  <!-- Splash Screen (img7.jpg) -->
-  <div class="splash" aria-hidden="true">
-    <img src="img7.jpg" alt="Anantapur Prime Properties" onerror="this.src='img1.jpg'" />
-  </div>
-
-  <!-- 1. FIXED FROSTED NAVBAR (Zero Mobile Overlap) -->
+  <!-- 1. FIXED FROSTED NAVBAR (Zero Overlap) -->
   <header class="navbar-glass fixed top-0 left-0 right-0 z-50 h-[68px]">
-    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-      <!-- Brand Logo (img1.jpg + exact brand colors) -->
-      <a href="#home" class="flex items-center gap-2.5 shrink-0">
-        <img src="img1.jpg" alt="Anantapur Prime Properties Logo"
-             class="w-11 h-11 rounded-xl object-cover border border-white shadow-sm"
-             onerror="this.src='https://placehold.co/80x80/404f7f/ffffff?text=AP'" />
-        <div class="leading-tight font-extrabold text-xs sm:text-sm tracking-tight">
-          <span style="color: #404f7f;">ANANTAPUR</span><br />
-          <span style="color: #b27054;">PRIME PROPERTIES</span>
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#explore" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/25 border border-white/60">
+          <!-- Water Drop Icon -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Anantapur Prime</div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-sky-600 uppercase">Properties</div>
         </div>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-bold text-slate-700">
-        <a href="#home" class="px-3.5 py-2 rounded-full hover:bg-white/80 hover:text-emerald-900 transition">Home</a>
-        <a href="#properties" class="px-3.5 py-2 rounded-full hover:bg-white/80 hover:text-emerald-900 transition">Projects</a>
-        <a href="#requirement" class="px-3.5 py-2 rounded-full hover:bg-white/80 hover:text-emerald-900 transition">Requirement</a>
-        <a href="#about" class="px-3.5 py-2 rounded-full hover:bg-white/80 hover:text-emerald-900 transition">About</a>
-        <a href="#contact" class="px-3.5 py-2 rounded-full hover:bg-white/80 hover:text-emerald-900 transition">Contact</a>
+      <!-- Center Desktop Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#explore" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Explore</a>
+        <a href="#ventures" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Ventures</a>
+        <a href="#ventures" onclick="quickFilter('Duplex Villas')" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Villas</a>
+        <a href="#ventures" onclick="quickFilter('Residential Plots')" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Plots</a>
+        <a href="#stats" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">About</a>
       </nav>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2">
-        <a href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-b from-emerald-600 to-emerald-950 border border-amber-300/60 shadow-md spring-hover">
-          <span>WhatsApp Us</span>
-        </a>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openVisitModal()"
+                class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-md shadow-sky-500/25 hover:shadow-lg hover:shadow-sky-500/35 spring-hover">
+          <span>Book Site Visit</span>
+        </button>
 
+        <!-- Mobile Hamburger -->
         <button type="button" id="menuToggle" aria-label="Toggle navigation menu"
-                class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center text-slate-800 shadow-sm">
+                class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-slate-200/80 flex items-center justify-center text-slate-800 shadow-sm">
           <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -290,165 +216,177 @@
     </div>
 
     <!-- Mobile Slide-Down Drawer -->
-    <div id="mobileMenu" class="md:hidden hidden absolute top-[68px] left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xl px-4 py-4 space-y-1.5">
-      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-800 hover:bg-emerald-50">Home</a>
-      <a href="#properties" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-800 hover:bg-emerald-50">Projects</a>
-      <a href="#requirement" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-800 hover:bg-emerald-50">Requirement</a>
-      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-800 hover:bg-emerald-50">About</a>
-      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-800 hover:bg-emerald-50">Contact</a>
-      <a href="tel:+918074270701" class="mobile-link block text-center mt-2 px-5 py-3 rounded-full text-sm font-bold text-slate-900 bg-amber-100 border border-amber-300">
-        📞 Call +91 80742 70701
-      </a>
+    <div id="mobileMenu" class="md:hidden hidden absolute top-[68px] left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-xl px-4 py-4 space-y-1.5">
+      <a href="#explore" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-sky-50">Explore</a>
+      <a href="#ventures" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-sky-50">Ventures</a>
+      <a href="#ventures" onclick="quickFilter('Duplex Villas')" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-sky-50">Villas</a>
+      <a href="#ventures" onclick="quickFilter('Residential Plots')" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-sky-50">Plots</a>
+      <a href="#stats" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-sky-50">About</a>
+      <button type="button" onclick="openVisitModal(); closeMobileMenu();"
+              class="w-full mt-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-md">
+        Book Site Visit
+      </button>
     </div>
   </header>
 
-  <!-- 2. HERO SECTION — SHAPE 2 ORGANIC PEBBLE LIQUID GLASS + WELCOME.MP4 -->
-  <main id="home" class="pt-[88px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <!-- 2. HERO SECTION — EXACT SHAPE 2 ORGANIC PEBBLE LIQUID GLASS DROPLET -->
+  <section id="explore" class="pt-[92px] pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-6 items-center">
 
-    <!-- Marquee Ticker -->
-    <div class="mq" aria-label="Property highlights">
-      <div>
-        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
-        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
+      <!-- Left Column -->
+      <div class="text-center lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-sky-200/80 shadow-sm text-[11px] font-bold tracking-[0.14em] text-sky-700 uppercase">
+          <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+          Anantapur's Premier Real Estate
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight text-slate-900 leading-[1.08]">
+          <span class="spring-word" style="animation-delay: 0.08s;">Your</span>
+          <span class="spring-word" style="animation-delay: 0.16s;">Dream</span>
+          <br class="hidden sm:block" />
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay: 0.25s;">Home</span>
+          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay: 0.34s;">Awaits.</span>
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Discover luxury duplex villas, clear-title residential plots, apartments, and farm ventures across NH-44, SK University, and Kalyandurgam Bypass.
+        </p>
+
+        <!-- Dual CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="#ventures"
+             class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg shadow-sky-500/30 spring-hover">
+            <span>Explore Ventures</span>
+            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm">→</span>
+          </a>
+
+          <button type="button" onclick="openTourModal()"
+                  class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold text-slate-800 bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-md spring-hover">
+            <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span>Site Tour</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column — EXACT SHAPE 2 ASYMMETRICAL ORGANIC PEBBLE LIQUID GLASS DROPLET -->
+      <div class="relative flex items-center justify-center pt-4 lg:pt-0">
+        <div class="pebble-wrapper">
+
+          <!-- Floating 3D Mini Liquid Glass Water Droplets -->
+          <div class="mini-drop anim-float-bubble" style="top: 4%; left: 12%; width: 42px; height: 42px; animation-delay: 0s;"></div>
+          <div class="mini-drop anim-float-mid" style="top: 16%; left: 3%; width: 18px; height: 18px; animation-delay: 0.6s;"></div>
+          <div class="mini-drop anim-float-slow" style="top: 0%; left: 26%; width: 14px; height: 14px; animation-delay: 1.1s;"></div>
+          <div class="mini-drop anim-float-bubble" style="bottom: 6%; right: 4%; width: 48px; height: 48px; animation-delay: 0.4s;"></div>
+          <div class="mini-drop anim-float-mid" style="bottom: 20%; right: 1%; width: 16px; height: 16px; animation-delay: 1.4s;"></div>
+
+          <!-- Responsive Organic Pebble SVG -->
+          <svg viewBox="0 0 600 540" class="w-full h-full overflow-visible" role="img" aria-label="Modern luxury villa showcased inside a liquid glass organic pebble droplet">
+            <defs>
+              <!-- Exact Shape 2 Asymmetrical Organic Pebble Path -->
+              <clipPath id="pebbleDropClip">
+                <path d="M 330 42 C 455 24, 560 112, 568 242 C 576 376, 488 492, 342 502 C 218 510, 128 430, 84 332 C 42 238, 62 128, 152 84 C 216 54, 242 56, 330 42 Z" />
+              </clipPath>
+
+              <!-- Outer Soft Drop Shadow -->
+              <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0284c7" flood-opacity="0.20" />
+                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+
+              <!-- 3D Liquid Glass Rim Gradient -->
+              <linearGradient id="glassRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                <stop offset="28%" stop-color="#e0f2fe" stop-opacity="0.88" />
+                <stop offset="55%" stop-color="#94a3b8" stop-opacity="0.46" />
+                <stop offset="78%" stop-color="#7dd3fc" stop-opacity="0.86" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.96" />
+              </linearGradient>
+
+              <!-- Aqua Refraction Gradient -->
+              <linearGradient id="aquaRefract" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58" />
+                <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.48" />
+              </linearGradient>
+
+              <!-- Top Specular Gloss Crescent -->
+              <linearGradient id="topGlossGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="32%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="68%" stop-color="#f0f9ff" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Shadowed Pebble Group -->
+            <g filter="url(#dropShadow)">
+              <!-- Villa & Pool Image Clipped to Exact Shape 2 Organic Pebble -->
+              <image
+                clip-path="url(#pebbleDropClip)"
+                href="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85"
+                width="600"
+                height="540"
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </g>
+
+            <!-- Chromatic Aqua Refraction Inner Edge -->
+            <path d="M 330 42 C 455 24, 560 112, 568 242 C 576 376, 488 492, 342 502 C 218 510, 128 430, 84 332 C 42 238, 62 128, 152 84 C 216 54, 242 56, 330 42 Z"
+                  fill="none" stroke="url(#aquaRefract)" stroke-width="20" opacity="0.65" />
+
+            <!-- Thick Translucent 3D Liquid Glass Rim -->
+            <path d="M 330 42 C 455 24, 560 112, 568 242 C 576 376, 488 492, 342 502 C 218 510, 128 430, 84 332 C 42 238, 62 128, 152 84 C 216 54, 242 56, 330 42 Z"
+                  fill="none" stroke="url(#glassRimGrad)" stroke-width="14" stroke-linejoin="round" />
+
+            <!-- Crisp Inner Specular White Highlight -->
+            <path d="M 330 42 C 455 24, 560 112, 568 242 C 576 376, 488 492, 342 502 C 218 510, 128 430, 84 332 C 42 238, 62 128, 152 84 C 216 54, 242 56, 330 42 Z"
+                  fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="3.5" />
+
+            <!-- Top-Left Iridescent Gloss Crescent -->
+            <path d="M 155 88 C 215 60, 265 56, 335 46 C 415 36, 485 68, 526 130"
+                  fill="none" stroke="url(#topGlossGrad)" stroke-width="7" stroke-linecap="round" />
+
+            <!-- Bottom-Right Aqua Specular Stroke -->
+            <path d="M 558 290 C 552 385, 485 470, 365 492"
+                  fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+
+          <!-- Floating Happy Families Badge (Upper-Right) -->
+          <div class="glass-card anim-float-slow rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 absolute top-3 right-0 sm:top-6 sm:right-2 flex flex-col gap-1.5 z-10">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex -space-x-2">
+                <img src="https://i.pravatar.cc/60?img=12" alt="Client" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/40x40/0284c7/ffffff?text=A'" />
+                <img src="https://i.pravatar.cc/60?img=32" alt="Client" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/40x40/0369a1/ffffff?text=P'" />
+                <img src="https://i.pravatar.cc/60?img=47" alt="Client" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white object-cover" onerror="this.src='https://placehold.co/40x40/0ea5e9/ffffff?text=R'" />
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] sm:text-xs font-bold">2.5K+</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-xs sm:text-sm font-bold text-slate-900">Happy Families</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-500">Trusted in Anantapur</div>
+            </div>
+          </div>
+
+          <!-- Floating Circular Glass Play Notch (Lower-Left) -->
+          <button type="button" onclick="openTourModal()" aria-label="Watch Site Tour"
+                  class="glass-card anim-float-mid spring-hover absolute bottom-4 left-2 sm:bottom-8 sm:left-4 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex flex-col items-center justify-center gap-0.5 z-10">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-sky-500/30">
+              <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="text-[9px] font-extrabold tracking-widest text-slate-700">TOUR</span>
+          </button>
+
+        </div>
       </div>
     </div>
 
-    <section class="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-8 items-center">
-      <!-- Left Copy -->
-      <div class="text-center lg:text-left space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-amber-300/70 text-[11px] font-extrabold tracking-[0.2em] text-amber-800 uppercase shadow-sm">
-          Real Estate in Anantapur
-        </div>
+    <!-- 3. OVERLAPPING PILL SEARCH & FILTER BAR -->
+    <div class="mt-8 sm:mt-10 relative z-20">
+      <div class="glass-card rounded-3xl sm:rounded-full p-3 sm:p-2.5 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-2.5 items-center">
 
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.08]">
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anantapur Prime Properties</title><link rel="icon" href="img1.jpg"><style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f2ec;color:#0f2027;line-height:1.5}
-a{text-decoration:none;color:inherit}img{display:block;width:100%}
-.w{width:min(1000px,100% - 28px);margin:auto}
-.glass{background:#ffffffc7;backdrop-filter:blur(18px);border:1px solid #fff;border-radius:20px;box-shadow:0 8px 26px #0b3b261c}
-header{position:sticky;top:8px;z-index:9;margin-top:8px}
-header .glass{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.15}.brand img{width:60px;border-radius:10px}
-nav{display:flex;gap:18px;font-size:14px;font-weight:600}
-.btn{display:inline-block;background:linear-gradient(135deg,#17683f,#0b3b26);color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;font-size:14px}
-.btn.alt{background:#fffd;color:#0f2027;box-shadow:0 4px 14px #0002}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:10px;padding-top:18px}
-.hero img{border-radius:24px;-webkit-mask-image:linear-gradient(#000 85%,transparent)}
-.hero small{letter-spacing:3px;font-size:11px}
-h1{font-size:clamp(34px,5vw,50px);line-height:1.08;margin:10px 0}h1 em{display:block;font-style:normal;color:#10502f;font-size:1.2em}
-.hero p{margin-bottom:18px}
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px;margin-top:6px;font-weight:700;font-size:13px}
-.trust div{display:flex;gap:10px;align-items:center;justify-content:center}i{font-style:normal;font-size:24px}
-.center{text-align:center;margin:30px 0 18px}h2{font-size:clamp(28px,4vw,38px);line-height:1.15}
-.grid{align-items:start;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{overflow:hidden;border-radius:22px;background:#fffdfa;box-shadow:0 8px 24px #0b3b261a}
-.pic{position:relative}.pic img{height:180px;object-fit:cover}.pic span{position:absolute;top:12px;left:12px;background:#0f4a2e;color:#fff;border-radius:99px;padding:5px 13px;font-size:12px;font-weight:700}
-.body{padding:14px 16px}h3{font-size:17px}.body p{font-size:12px}
-.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid #0002;font-weight:600}
-.row{display:flex;justify-content:space-between;align-items:center}.row b{font-size:22px;color:#0b3b26}
-.go{background:#0f4a2e;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
-.note{font-size:12px;margin-top:10px;color:#566}
-.banner{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;overflow:hidden;margin-top:22px}
-.banner div{padding:26px}.banner img{height:100%;object-fit:cover}.banner p{margin:8px 0 14px;font-size:14px}.banner small{color:#2b8a1f;font-weight:700}
-.am{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:center;text-align:center;padding:16px;margin:18px auto 26px;font-size:12px;font-weight:700}.am i{display:block}.am b{font-size:16px}
-footer{background:#0b3b26;color:#fff;padding:26px 0 100px;text-align:center}footer em{display:block;color:#f0c94a;font:italic 22px Georgia,serif;margin:8px 0}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:99;width:62px;height:62px;border-radius:50%;background:#1fb457;display:grid;place-items:center;box-shadow:0 8px 22px #0004}
-.fab svg{width:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
-@media(max-width:700px){nav{order:3;width:100%;justify-content:space-between;font-size:13px}header .btn{padding:9px 14px;font-size:12px}
-.hero,.grid,.banner{grid-template-columns:1fr}.hero img{order:-1}.trust{grid-template-columns:1fr 1fr}.trust div{justify-content:flex-start}
-.am{grid-template-columns:repeat(4,1fr)}.am b{grid-column:1/-1}}
-
-/* liquid glass */
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 10% 15%,#a9dcb8 0,transparent 38%),radial-gradient(circle at 92% 30%,#a8ccf5 0,transparent 40%),radial-gradient(circle at 20% 70%,#ffd9a0 0,transparent 38%),radial-gradient(circle at 85% 90%,#b7e3d0 0,transparent 40%),#eef3f1 fixed}
-.glass,.card,.btn.alt{background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.30));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,inset 0 -8px 18px rgba(255,255,255,.28),0 10px 30px rgba(20,60,45,.14)}
-.glass,.card{border-radius:30px}
-header .glass{border-radius:34px}
-.btn,.go{background:linear-gradient(180deg,rgba(32,128,82,.94),rgba(10,70,45,.94));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 8px 20px rgba(10,70,45,.25)}
-.btn.alt{background:rgba(255,255,255,.55)}
-nav a{padding:5px 10px;border-radius:99px}
-nav a:active{background:rgba(255,255,255,.85);box-shadow:inset 0 1px 1px #fff,0 2px 8px #0002}
-.btn,.go,.fab,.card{transition:transform .18s}
-.btn:active,.go:active,.fab:active{transform:scale(.94)}
-.fab{background:linear-gradient(180deg,rgba(52,211,108,.92),rgba(18,160,74,.92));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 4px rgba(255,255,255,.6),0 10px 26px #0004}
-footer{border-radius:32px 32px 0 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-@media(max-width:700px){header .glass{padding:10px 12px}nav{width:100%;min-width:0;flex-wrap:wrap;justify-content:space-between;gap:2px;font-size:12.5px}nav a{padding:5px 5px}}
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cta .btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:15px 8px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.chips button{font:inherit;font-size:13px;font-weight:700;padding:8px 15px;border-radius:99px;border:1px solid #fff;background:#ffffff99;color:#0f2027}.chips button.on{background:#10502f;color:#fff}
-.tool{padding:22px;margin-top:18px}.tool label{display:block;margin:12px 0;font-size:14px}.tool input,.tool select{display:block;width:100%;font:inherit;margin-top:6px;accent-color:#17683f}.tool input:not([type=range]),.tool select{padding:11px;border-radius:14px;border:1px solid #0002;background:#fffc;color:#0f2027}#emi{font-size:26px;color:#0b3b26}.tool button{width:100%;margin-top:12px;font-family:inherit}
-.splash{position:fixed;inset:0;z-index:999999;background:#fff;display:grid;place-items:center;pointer-events:none;animation:out .5s ease 1.3s forwards}.splash img{width:min(260px,70vw);animation:pop .8s ease both}
-@keyframes out{to{opacity:0;visibility:hidden}}@keyframes pop{from{opacity:0;transform:scale(.8)}}
-.rv{opacity:0;translate:0 34px;transition:opacity .7s,translate .7s,transform .18s}.rv.in{opacity:1;translate:0 0}
-@media(prefers-reduced-motion:reduce){.splash{display:none}.rv{opacity:1;translate:none}}
-
-/* premium */
-body{font-family:Manrope,-apple-system,sans-serif;background:radial-gradient(circle at 0 10%,#d9e8dc 0,transparent 40%),radial-gradient(circle at 100% 45%,#f1e3c2 0,transparent 42%),#f7f5ef fixed}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.3px}
-h1 em{background:linear-gradient(100deg,#0b4a2e,#1d7a4d 55%,#b08a3e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
-.hero small{color:#9a7a32;font-weight:800}
-.glass,.card{border-color:#ffffffe6;box-shadow:inset 0 1px 1px #fff,0 18px 44px rgba(33,52,38,.12)}
-.center h2::after,.tool h2::after{content:"";display:block;width:56px;height:2px;background:#b88d3d;margin:10px auto 0}.tool h2::after{margin-left:0}
-.ic{width:28px;height:28px;fill:none;stroke:#9a7a32;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.am .ic{margin:0 auto 6px;display:block}
-.btn{background:linear-gradient(180deg,#155c3b,#082e1f);border:1px solid #d9b86a}.btn.alt{background:#ffffffb3;border-color:#d9b86a}
-.row b{font-family:"Playfair Display",Georgia,serif;font-size:24px}
-.pic span{background:#082e1fd9;border:1px solid #d9b86a}
-footer{background:linear-gradient(160deg,#0f4a31,#061f15);border-top:2px solid #b88d3d}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;border-radius:18px;min-width:0}.gal img{flex:0 0 100%;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}.gal:has(img:nth-child(2)) img{flex-basis:92%}.gal:empty{display:none}
-.banner>div{min-width:0}.banner .bgal{padding:12px}#plots .gal{margin-bottom:14px}
-.vban{position:relative;min-width:0}.vban video{width:100%;aspect-ratio:16/9;border-radius:24px;display:block;background:#eef3ee}.vban button{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:1px solid #fff;background:#ffffffcc;font-size:18px}
-@media(max-width:700px){.vban{order:-1}}
-.grid{grid-template-columns:minmax(0,560px);justify-content:center}
-.gal{align-items:flex-start}.gal img{aspect-ratio:auto!important;object-fit:contain!important;height:auto!important}
-.pic span{position:static!important;display:inline-block;margin:12px 0 0 12px}.pic{display:flex;flex-direction:column;align-items:flex-start}.pic .gal{width:100%;border-radius:0}.pic span{order:-1;margin-bottom:10px}
-.gal img{aspect-ratio:16/9!important;object-fit:contain!important;background:#0f201a}
-.gw{position:relative;width:100%;min-width:0;align-self:stretch}.pic .gw .num,.num{position:absolute!important;right:10px;bottom:10px;margin:0!important;padding:3px 10px;border-radius:99px;background:#000a;color:#fff;border:0;font-size:12px;font-weight:700}.num[hidden]{display:none}
-.gal{scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img,.gal:has(img:nth-child(2)) img{flex-basis:100%!important}#plots .gw{margin-bottom:14px}#plots .gal{margin:0}
-.pic .gw .num,.num{top:auto!important;left:auto!important;background:#000a!important}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}.card[hidden]{display:none}.card .btn{display:inline-block}
-@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)!important}}
-</style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></head><body><div class="splash" aria-hidden="true"><img src="img7.jpg" alt=""></div>
-<header class="w"><div class="glass"><a class="brand" href="#home"><img src="img1.jpg" alt=""><span style="color:#404f7f">ANANTAPUR<br><span style="color:#b27054">PRIME PROPERTIES</span></span></a><a class="btn" href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener">WhatsApp Us</a>
-<nav><a href="#home">Home</a><a href="#properties">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
-<main class="w">
-<section class="hero" id="home"><div><small>REAL ESTATE IN ANANTAPUR</small><h1>Find Your Dream Property in <em>Anantapur</em></h1>
-<p>Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across prime locations in Anantapur.</p>
-</div>
-<div class="vban"><a href="#requirement" aria-label="Contact us"><video src="welcome.mp4" autoplay muted loop playsinline preload="metadata"></video></a><button type="button" id="snd" aria-label="Sound" onclick="const v=this.parentNode.querySelector('video');v.muted=!v.muted;v.play();this.textContent=v.muted?'🔇':'🔊'">🔇</button></div></section>
-<div class="glass trust"><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></i>AHUDA<br>Approved</div><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></i>Ready for<br>Registration</div><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11a2 2 0 100-4 2 2 0 000 4z"/></svg></i>Prime Locations<br>in Anantapur</div><div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i>Trusted<br>Partner</div></div>
-<div class="cta"><a class="btn" href="https://wa.me/918074270701?text=Please%20share%20available%20properties" target="_blank" rel="noopener">Chat on WhatsApp →</a> <a class="btn alt" href="tel:+918074270701">📞 Call Now</a></div>
-<section id="properties"><div class="center"><h2>Our Projects</h2><p>Property రకం ఎంచుకోండి.</p></div><div class="chips"><button type="button" data-f="all">All</button><button type="button" data-f="plots">Plots</button><button type="button" data-f="villas">Villas &amp; Houses</button><button type="button" data-f="apartment">Apartments</button></div><div class="grid"><article class="card" data-c="villas"><div class="pic"><img src="img4.jpg" alt="3BHK Duplex Villas" style="height:auto;aspect-ratio:4/3"><span>Duplex Villa</span></div><div class="body"><h3>3BHK Duplex Villas</h3><p>📍 Rudrampeta, NH-44, Near Sakshi Office</p><div class="spec"><p>East &amp; West Facing</p><p>AHUDA &amp; RERA Approved</p></div><div class="row"><b>₹99 Lakhs*</b><a class="go" aria-label="Get details" target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%203BHK%20Duplex%20Villas">→</a></div><details style="font-size:13px;margin-top:10px"><summary><b>పూర్తి వివరాలు</b></summary>✨ Premium Living in the Heart of Anantapur<br>💰 Launching Price: ₹99 Lakhs<br>✔️ Premium Architecture &amp; Gated Community<br>✔️ Modern Lifestyle with Top-Class Amenities<br>🏊 Swimming Pool • 🏋️ Gym<br>🧘 Yoga Hall • 🎉 Banquet Hall<br>🏸 Shuttle Court • 🎮 Indoor Games<br>👶 Children’s Play Area<br>💇 Ladies Spa &amp; Salon<br>🛒 Departmental Store</details></div></article><article class="card" id="projects" data-c="plots villas"><div class="pic"><img src="img6.jpg" alt=""><span>Plots &amp; Houses</span></div><div class="body"><small style="color:#2b8a1f;font-weight:700">Newly Launched</small><h3>Premium Plots &amp; 2BHK Independent Houses</h3><p>📍 SK University దగ్గర, అనంతపురం</p><p style="font-weight:700;margin:10px 0">36 ఎకరాల Gated Community • AHUDA Approved</p><a class="btn" href="https://wa.me/918074270701?text=SK%20University%20project%20details%20please" target="_blank" rel="noopener">WhatsApp లో వివరాలు →</a><details style="font-size:13px;margin-top:10px"><summary><b>పూర్తి వివరాలు</b></summary><p>📍 SK University దగ్గర, అనంతపురం<br>🌳 36 ఎకరాల 100% Gated Community<br>✅ <strong>AHUDA Approved | Spot Registration రెడీ!</strong></p><p><strong>💎 Amenities</strong><br>🏢 5,200 sft Ultra-Modern Clubhouse<br>🏊 Swimming Pool • Gym • Banquet Hall<br>🛣️ 60 ft Approach Road, 40 &amp; 30 ft Internal Roads<br>🌿 పచ్చని Parks &amp; Avenue Plantation<br>🔒 24/7 Security</p></details></div></article><article class="card" id="plots" data-c="plots"><div class="pic"><span>Open Plots</span></div><div class="body"><small style="color:#2b8a1f;font-weight:700">All Developments Completed</small><h3>Residential Plots near Vadiyam Peta, NH-44</h3><p>📍 Vadiyam Peta, NH-44</p><p style="font-weight:700;margin:10px 0">Plot Sizes: 3.44 &amp; 6.88 Cents</p><a class="btn" href="https://wa.me/918074270701?text=Vadiyam%20Peta%20plot%20details%20please" target="_blank" rel="noopener">WhatsApp లో వివరాలు →</a><details style="font-size:13px;margin-top:10px"><summary><b>పూర్తి వివరాలు</b></summary><p style="font-size:20px;font-weight:800;color:#0b3b26;margin:8px 0">Plot Sizes: 3.44 &amp; 6.88 Cents</p><p style="margin-bottom:14px">🌳 Avenue Plantation<br>🛣️ 40 ft BT Roads — easy access కోసం<br>💧 Water &amp; Electricity connections ready<br>🛝 పిల్లల కోసం Play Area<br>💡 Evening time కి Street Lights<br>🚰 Proper Drainage System<br>🛢️ Overhead Water Tank<br>🏛️ Beautiful Entrance Arch &amp; Name Board</p></details></div></article></div><p id="none" class="center" hidden>Apartment వివరాల కోసం <a href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener"><b>WhatsApp చేయండి</b></a>.</p><p class="note">*Prices subject to change. Images are illustrative. Verify approvals and documents before booking.</p></section>
-<section class="glass tool" id="requirement"><h2>మీ Requirement</h2><p>మీకు సరైన options suggest చేయడానికి ఈ details తెలియజేయండి.</p><form id="req">
-<label>Requirement<select name="t" required><option value="">ఎంచుకోండి</option><option>Plot</option><option>Flat</option><option>Villa</option></select></label>
-<label id="bhkl">BHK<select name="b"><option>2BHK</option><option>3BHK</option></select></label>
-<label>Budget<input name="bud" placeholder="ఉదా: 40 లక్షలు" required></label>
-<label>Interested Area<input name="a" placeholder="ఉదా: SK University, Rudrampeta" required></label>
-<label>ఎప్పట్లో కొనాలనుకుంటున్నారు?<select name="w" required><option value="">ఎంచుకోండి</option><option>వెంటనే</option><option>1–3 నెలల్లో</option><option>3–6 నెలల్లో</option><option>6 నెలల తర్వాత</option></select></label>
-<button class="btn">WhatsApp లో పంపండి</button></form></section>
-<section class="glass tool"><h2>Site Visit Book చేయండి</h2><form id="visit">
-<input id="nm" placeholder="మీ పేరు" aria-label="Name" required>
-<select id="pr" aria-label="Property"><option>Rudrampeta Duplex Villa</option><option>SK University Project</option><option>Vadiyam Peta Plots</option></select>
-<input id="dt" type="date" aria-label="Visit date" required>
-<button class="btn">WhatsApp లో పంపండి</button></form></section>
-<section class="glass tool" id="youtube" style="text-align:center"><h2><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="vertical-align:middle;margin-right:8px"><rect x="1" y="4" width="22" height="16" rx="5" fill="#e62117"/><path d="M10 8.500l6 3.500-6 3.500z" fill="#fff"/></svg>మా YouTube Channel</h2><p style="margin:8px 0 14px">ప్రాపర్టీ home tours, కొత్త ప్రాజెక్ట్ videos మా channel లో చూడండి.</p><a class="btn" href="https://youtube.com/@anantapurprimeproperties-hu3oi" target="_blank" rel="noopener">▶ Channel చూడండి, Subscribe చేయండి</a></section>
-<section class="glass tool" id="instagram" style="text-align:center"><h2><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:middle;margin-right:8px;fill:none;stroke:#d6337a;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>మా Instagram Page</h2><p style="margin:8px 0 14px">ప్రాపర్టీ reels, కొత్త listings కోసం follow అవ్వండి.</p><a class="btn" href="https://www.instagram.com/anantapur_prime_properties" target="_blank" rel="noopener">Instagram లో Follow చేయండి</a></section>
-
-<section class="glass tool" id="about"><h2>మా గురించి</h2><p style="margin-top:10px">రియల్ ఎస్టేట్‌లో <b>10 ఏళ్ల అనుభవం</b>. <b>Anantapur Prime Properties</b> అనంతపురంలో ప్లాట్లు, ఇళ్లు, Duplex Villas కొనాలనుకునే వారికి సహాయం చేస్తుంది. మీ budget, అవసరానికి తగిన property చూపించడం, site visit ఏర్పాటు చేయడం, documents వివరాలు తెలియజేయడం మా పని. ఇంటీరియర్ పనులు కూడా చేయిస్తాం.</p></section>
-</main>
-<footer id="contact"><img src="img7.jpg" alt="Anantapur Prime Properties" style="width:180px;margin:0 auto;border-radius:16px"><em>Your Dream, Our Priority.</em><p>📍 Anantapur, Andhra Pradesh<br><a href="tel:+918074270701">📞 +91 80742 70701</a></p><p><a href="https://youtube.com/@anantapurprimeproperties-hu3oi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="vertical-align:middle;margin-right:8px"><rect x="1" y="4" width="22" height="16" rx="5" fill="#e62117"/><path d="M10 8.500l6 3.500-6 3.500z" fill="#fff"/></svg>YouTube</a></p><p><a href="https://www.instagram.com/anantapur_prime_properties" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:middle;margin-right:8px;fill:none;stroke:#d6337a;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>Instagram</a></p><p>© 2026 Anantapur Prime Properties. All rights reserved.</p></footer>
-<a class="fab" aria-label="Chat on WhatsApp" href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20property%20details" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8c0 4 3 7 7 7"/></svg></a>
-<script>
-const $=id=>document.getElementById(id);
-$('visit').onsubmit=e=>{e.preventDefault();location.href='https://wa.me/918074270701?text='+encodeURIComponent('Site visit: '+$('nm').value+', '+$('pr').value+', '+$('dt').value)};
-</script>
-<script>
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.hero,.trust,.cta,.center,.card,.banner,#plots,.tool,.am').forEach(el=>{el.classList.add('rv');setTimeout(()=>io.observe(el),1300)})}
-</script>
-<script>
-function gallery(box,key,old){const g=document.createElement('div');g.className='gal';
-const add=(src,fail)=>{const i=new Image();i.alt=key+' photo';i.onerror=fail||(()=>i.remove());i.src=src;g.appendChild(i);return i};
-const first=add(key+'1.jpg');if(old){first.onerror=()=>{first.onerror=()=>first.remove();first.src=old}}
-for(let n=2;n<=5;n++)add(key+n+'.jpg');const w=document.createElement('div'),num=document.createElement('span');w.className='gw';num.className='num';w.append(g,num);box.prepend(w);
+          <!-- Location -->
+          <div class="flex items-center gap-3 px-4 py-2 rounded-2xl sm:rounded-full hover:bg-slate-50/80 transition">
+            <span class="
