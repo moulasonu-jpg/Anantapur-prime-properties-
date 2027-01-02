@@ -1,722 +1,2939 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anantapur Prime Properties</title>
+  <title>Anantapur Prime Properties — Luxury Villas, Plots &amp; Homes</title>
+  <meta name="description" content="AHUDA & RERA approved Duplex Villas, Open Plots, Independent Houses & Luxury Apartments in Anantapur. Clear-title guidance with 10+ years of local experience." />
   <link rel="icon" href="img1.jpg" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    /* =====================================================================
+       DESIGN SYSTEM — LIQUID GLASS REAL ESTATE (LIGHT & OBSIDIAN MODES)
+       ===================================================================== */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-swift: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --radius-xl: 32px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+
+      /* Light Pearl Liquid Glass Tokens */
+      --bg-base: #eef5f9;
+      --bg-grad:
+        radial-gradient(1200px 700px at 8% -5%, rgba(125, 211, 252, 0.55) 0%, transparent 58%),
+        radial-gradient(1000px 680px at 95% 10%, rgba(94, 234, 212, 0.42) 0%, transparent 55%),
+        radial-gradient(900px 620px at 78% 72%, rgba(147, 197, 253, 0.45) 0%, transparent 55%),
+        radial-gradient(800px 580px at 14% 85%, rgba(167, 243, 208, 0.35) 0%, transparent 55%),
+        #eef5f9;
+      --orb-1: rgba(14, 165, 233, 0.32);
+      --orb-2: rgba(20, 184, 166, 0.28);
+      --orb-3: rgba(59, 130, 246, 0.24);
+      --orb-4: rgba(245, 158, 11, 0.14);
+
+      --ink: #0b1726;
+      --ink-soft: #334a62;
+      --ink-muted: #5a7188;
+
+      --accent: #0369a1;
+      --accent-2: #0f766e;
+      --accent-bright: #0ea5e9;
+      --gold: #b45309;
+      --emerald: #059669;
+      --rose: #e11d48;
+
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 252, 255, 0.68) 100%);
+      --glass-nav: rgba(255, 255, 255, 0.62);
+      --glass-nav-scrolled: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-border-subtle: rgba(15, 23, 42, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.96);
+      --glass-sheen: rgba(255, 255, 255, 0.58);
+      --glass-shadow:
+        0 24px 56px -22px rgba(3, 105, 161, 0.2),
+        0 10px 24px -12px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+      --glass-shadow-hover:
+        0 34px 72px -22px rgba(3, 105, 161, 0.28),
+        0 14px 32px -12px rgba(15, 23, 42, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+      --input-bg: rgba(255, 255, 255, 0.66);
+      --input-bg-focus: rgba(255, 255, 255, 0.94);
+      --chip-bg: rgba(255, 255, 255, 0.54);
+      --chip-active-bg: linear-gradient(135deg, #0369a1, #0f766e);
+      --pill-dark-bg: rgba(11, 23, 38, 0.76);
+      --modal-backdrop: rgba(11, 23, 38, 0.48);
+      --divider: rgba(15, 23, 42, 0.09);
+      --ticker-bg: linear-gradient(135deg, rgba(11, 23, 38, 0.9), rgba(15, 42, 68, 0.88));
+      --ticker-ink: #99f6e4;
+      --chart-track: rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #060d18;
+      --bg-grad:
+        radial-gradient(1100px 680px at 10% -4%, rgba(14, 165, 233, 0.24) 0%, transparent 56%),
+        radial-gradient(950px 640px at 94% 12%, rgba(20, 184, 166, 0.22) 0%, transparent 54%),
+        radial-gradient(880px 600px at 78% 76%, rgba(37, 99, 235, 0.2) 0%, transparent 56%),
+        radial-gradient(750px 520px at 16% 86%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
+        #060d18;
+      --orb-1: rgba(56, 189, 248, 0.22);
+      --orb-2: rgba(45, 212, 191, 0.18);
+      --orb-3: rgba(96, 165, 250, 0.16);
+      --orb-4: rgba(251, 191, 36, 0.09);
+
+      --ink: #f1f6fb;
+      --ink-soft: #c2d4e6;
+      --ink-muted: #8ea6be;
+
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --accent-bright: #7dd3fc;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(16, 30, 50, 0.88) 0%, rgba(10, 20, 36, 0.84) 100%);
+      --glass-nav: rgba(11, 23, 38, 0.56);
+      --glass-nav-scrolled: rgba(11, 23, 38, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --glass-sheen: rgba(125, 211, 252, 0.18);
+      --glass-shadow:
+        0 26px 60px -22px rgba(0, 0, 0, 0.65),
+        0 10px 24px -10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --glass-shadow-hover:
+        0 34px 74px -20px rgba(14, 165, 233, 0.26),
+        0 14px 32px -10px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --input-bg-focus: rgba(255, 255, 255, 0.11);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --chip-active-bg: linear-gradient(135deg, #0284c7, #0d9488);
+      --pill-dark-bg: rgba(6, 13, 24, 0.78);
+      --modal-backdrop: rgba(2, 6, 14, 0.72);
+      --divider: rgba(255, 255, 255, 0.1);
+      --ticker-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(45, 212, 191, 0.08));
+      --ticker-ink: #7dd3fc;
+      --chart-track: rgba(255, 255, 255, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      font-size: 16px;
+    }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 0% 0%, #e0f2fe 0%, transparent 42%),
-        radial-gradient(circle at 100% 18%, #f0f9ff 0%, transparent 45%),
-        radial-gradient(circle at 80% 85%, #e0f2fe 0%, transparent 40%),
-        #f8fafc;
-      color: #0f172a;
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
       overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s var(--ease-fluid), color 0.35s var(--ease-fluid);
     }
-    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    img, svg { display: block; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
 
-    /* Top Scroll Progress Bar */
+    :focus-visible {
+      outline: 2.5px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 768px) { .container { padding: 0 28px; } }
+
+    /* Ambient Liquid Orbs Layer */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.9;
+    }
+    .orb-1 {
+      width: 520px; height: 520px; top: -140px; left: -120px;
+      background: radial-gradient(circle, var(--orb-1), transparent 70%);
+      animation: driftA 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 480px; height: 480px; top: 18%; right: -150px;
+      background: radial-gradient(circle, var(--orb-2), transparent 70%);
+      animation: driftB 26s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 460px; height: 460px; bottom: 8%; left: 10%;
+      background: radial-gradient(circle, var(--orb-3), transparent 70%);
+      animation: driftC 24s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: 340px; height: 340px; bottom: -80px; right: 16%;
+      background: radial-gradient(circle, var(--orb-4), transparent 72%);
+      animation: driftA 29s ease-in-out infinite alternate-reverse;
+    }
+    .ambient-paused .orb { animation-play-state: paused !important; }
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(68px, 46px, 0) scale(1.12); }
+    }
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); }
+      100% { transform: translate3d(-74px, 58px, 0) scale(0.94); }
+    }
+    @keyframes driftC {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(58px, -64px, 0) scale(1.1); }
+    }
+
+    main, header, footer { position: relative; z-index: 2; }
+
+    /* Scroll Progress Hairline */
     #scrollBar {
-      position: fixed; top: 0; left: 0; height: 3px; width: 100%;
-      background: linear-gradient(90deg, #0284c7, #2563eb, #38bdf8);
-      transform-origin: 0 50%; transform: scaleX(0); z-index: 100;
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #14b8a6, #0369a1);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 120;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.55);
     }
 
-    .navbar-glass {
-      background: rgba(255, 255, 255, 0.9);
+    /* Core Liquid Glass Primitive */
+    .lg-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transition: transform 0.42s var(--spring), box-shadow 0.4s var(--ease-fluid), border-color 0.3s ease, background 0.35s ease;
+    }
+    /* Specular glass rim + cursor-tracking refraction */
+    .lg-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--glass-highlight), transparent 62%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 0.35s ease;
+      z-index: 3;
+    }
+    .lg-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mx, -200px) var(--my, -200px), var(--glass-sheen), transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .lg-sheen:hover::after { opacity: 1; }
+
+    /* =====================================================================
+       FLOATING LIQUID GLASS NAVBAR
+       ===================================================================== */
+    .nav-shell {
+      position: fixed;
+      top: 12px;
+      left: 0; right: 0;
+      z-index: 80;
+      padding: 0 14px;
+      pointer-events: none;
+      transition: top 0.35s var(--ease-fluid);
+    }
+    .nav-shell.scrolled { top: 8px; }
+    .nav-bar {
+      pointer-events: auto;
+      max-width: 1190px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 10px 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-nav);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: height 0.35s var(--ease-fluid), background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav-shell.scrolled .nav-bar {
+      height: 58px;
+      background: var(--glass-nav-scrolled);
+      box-shadow: var(--glass-shadow-hover);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 16px -6px rgba(3, 105, 161, 0.45);
+      background: linear-gradient(135deg, #0369a1, #0f766e);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--spring);
+    }
+    .brand:hover .logo-wrap { transform: scale(1.06) rotate(-2deg); }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-fallback {
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    html[data-theme="dark"] .nav-links { background: rgba(255, 255, 255, 0.05); }
+    @media (min-width: 960px) { .nav-links { display: flex; } }
+    .nav-links a {
+      position: relative;
+      z-index: 2;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 14px -4px rgba(3, 105, 161, 0.22);
+      transition: transform 0.38s var(--spring), width 0.38s var(--spring);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      backdrop-filter: blur(14px);
+      transition: transform 0.3s var(--spring), background 0.25s ease, color 0.25s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px) scale(1.05); background: var(--glass-bg-strong); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .badge-dot {
+      position: absolute;
+      top: -3px; right: -3px;
+      min-width: 18px; height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--bg-base);
+      transform: scale(0);
+      transition: transform 0.35s var(--spring);
+    }
+    .badge-dot.show { transform: scale(1); }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 48%, #0f766e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 12px 26px -10px rgba(3, 105, 161, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      white-space: nowrap;
+      transition: transform 0.32s var(--spring), box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.025);
+      box-shadow: 0 18px 32px -10px rgba(3, 105, 161, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; width: 42%; left: -60%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 55% { left: -60%; }
+      100% { left: 145%; }
+    }
+    .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-nav-wa { display: none; }
+    @media (min-width: 600px) { .btn-nav-wa { display: inline-flex; } }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
       backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.32s var(--spring), box-shadow 0.3s ease;
+      white-space: nowrap;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    .btn-glass:hover { transform: translateY(-2px) scale(1.02); box-shadow: var(--glass-shadow-hover); }
+    .btn-glass svg { width: 16px; height: 16px; }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      box-shadow: 0 12px 26px -10px rgba(22, 163, 74, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
-    /* Bouncy Staggered Headline Words */
-    @keyframes springWord {
-      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
-      58% { opacity: 1; transform: translateY(-7px) scale(1.04); }
-      80% { transform: translateY(2px) scale(0.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .mobile-toggle { display: grid; }
+    @media (min-width: 960px) { .mobile-toggle { display: none; } }
+
+    /* Mobile Glass Drawer */
+    .mobile-menu {
+      pointer-events: auto;
+      max-width: 1190px;
+      margin: 10px auto 0;
+      padding: 12px;
+      border-radius: 26px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-hover);
+      display: grid;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      padding-top: 0; padding-bottom: 0; margin-top: 0;
+      border-width: 0;
+      transition: all 0.36s var(--ease-fluid);
     }
-    .spring-word { display: inline-block; opacity: 0; animation: springWord 0.8s var(--spring) forwards; }
+    .mobile-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      max-height: 420px;
+      padding: 12px;
+      margin-top: 10px;
+      border-width: 1px;
+    }
+    .mobile-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background 0.2s ease;
+    }
+    .mobile-menu a:hover { background: rgba(14, 165, 233, 0.12); }
 
-    /* Rotating Property Word */
-    @keyframes flipWord { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .rot-word b { display: inline-block; animation: flipWord 0.45s var(--spring) both; }
+    /* =====================================================================
+       HERO SECTION
+       ===================================================================== */
+    .hero { padding: 106px 0 38px; }
+    @media (min-width: 768px) { .hero { padding: 116px 0 54px; } }
 
-    /* Clean 16:9 Hero Video Frame (No Water Drop Obstruction) */
-    .hero-video-wrap {
+    .ticker {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 9px 0;
+      border-radius: var(--radius-pill);
+      background: var(--ticker-bg);
+      color: var(--ticker-ink);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.3);
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: tickerScroll 26s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 34px;
+    }
+    .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #38bdf8; }
+    @keyframes tickerScroll { to { transform: translateX(-50%); } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 980px) {
+      .hero-grid { grid-template-columns: 1.02fr 1.08fr; gap: 44px; }
+    }
+    .hero-copy { text-align: center; }
+    @media (min-width: 980px) { .hero-copy { text-align: left; } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      box-shadow: 0 8px 20px -10px rgba(3, 105, 161, 0.35);
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: dotPulse 2s infinite;
+    }
+    @keyframes dotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 18px 0 12px;
+      color: var(--ink);
+    }
+    .spring-word {
+      display: inline-block;
+      opacity: 0;
+      animation: wordRise 0.85s var(--spring) forwards;
+    }
+    @keyframes wordRise {
+      0% { opacity: 0; transform: translateY(28px) scale(0.9); filter: blur(6px); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .grad-text {
+      font-style: italic;
+      background: linear-gradient(120deg, #0369a1, #0ea5e9 45%, #0f766e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="dark"] .grad-text {
+      background: linear-gradient(120deg, #7dd3fc, #2dd4bf 55%, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .rot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 36px;
+      margin-bottom: 14px;
+    }
+    .rot-text { display: inline-block; animation: rotFlip 0.5s var(--spring) both; }
+    @keyframes rotFlip {
+      from { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+    @media (min-width: 980px) { .hero-sub { margin-left: 0; } }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    @media (min-width: 980px) { .hero-ctas { justify-content: flex-start; } }
+    .hero-ctas .btn-primary { padding: 13px 24px; font-size: 14px; }
+
+    /* Hero 16:9 Liquid Glass Video Showcase */
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 10px;
+    }
+    .video-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 24px;
       overflow: hidden;
-      border: 4px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 48px -16px rgba(2, 132, 199, 0.3);
-      background: #0f172a;
+      background: linear-gradient(135deg, #0b1c30 0%, #0f3a4d 55%, #062133 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 22px 44px -18px rgba(3, 105, 161, 0.4);
     }
-    .hero-video-wrap img,
-    .hero-video-wrap video {
+    .video-frame img,
+    .video-frame video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
-    .hero-video-wrap img { z-index: 1; }
-    .hero-video-wrap video { z-index: 2; }
-
-    /* Marquee Strip */
-    .mq { overflow: hidden; padding: 10px 0; border-radius: 99px; background: #0f172a; color: #7dd3fc; font-weight: 700; font-size: 13px; white-space: nowrap; }
-    .mq-track { display: inline-flex; animation: mqScroll 20s linear infinite; }
-    .mq-track span { padding-right: 32px; }
-    @keyframes mqScroll { to { transform: translateX(-50%); } }
-
-    /* Button Sweep Shine */
-    .btn-shine { position: relative; overflow: hidden; }
-    .btn-shine::after {
-      content: ""; position: absolute; top: 0; bottom: 0; width: 42%; left: -60%;
-      background: linear-gradient(105deg, transparent, rgba(255,255,255,.45), transparent);
-      animation: sweep 3s ease-in-out infinite;
-    }
-    @keyframes sweep { 60%, 100% { left: 130%; } }
-
-    /* Scroll Reveal */
-    .rv { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s var(--spring); }
-    .rv.in { opacity: 1; transform: translateY(0); }
-
-    .spring-hover { transition: transform 0.32s var(--spring), box-shadow 0.32s ease; }
-    .spring-hover:hover { transform: translateY(-6px) scale(1.015); }
-
-    /* 16:9 Swipe Gallery + Counter */
-    .gal {
+    .video-frame img { z-index: 1; }
+    .video-frame video { z-index: 2; }
+    .hero-poster-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px 18px 50px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.35), transparent 52%),
+        radial-gradient(circle at 80% 75%, rgba(45, 212, 191, 0.3), transparent 50%),
+        linear-gradient(145deg, #0b1c30, #0d3b4e);
+      color: #f0f9ff;
+    }
+    .hero-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 5;
+      padding: 8px 13px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #0b1726;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.28);
+    }
+    .hero-badge strong { display: block; font-size: 11.5px; color: #0369a1; }
+    .hero-badge span { display: block; font-size: 10px; color: #475569; font-weight: 600; }
+    html[data-theme="dark"] .hero-badge {
+      background: rgba(11, 23, 38, 0.72);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #f1f6fb;
+    }
+    html[data-theme="dark"] .hero-badge strong { color: #7dd3fc; }
+    html[data-theme="dark"] .hero-badge span { color: #cbd5e1; }
+    .vid-controls {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      z-index: 5;
+      display: flex;
+      gap: 7px;
+    }
+    @media (max-width: 520px) {
+      .hero-poster-fallback { padding: 48px 12px 46px; }
+      .hero-poster-fallback .ph-icon { width: 42px !important; height: 42px !important; margin-bottom: 6px !important; }
+      .hero-poster-fallback .font-display { font-size: 17px !important; }
+      .hero-badge { top: 8px; left: 8px; padding: 5px 10px; border-radius: 12px; }
+      .hero-badge strong { font-size: 10.5px; }
+      .hero-badge span { font-size: 9.5px; }
+      .vid-controls { bottom: 8px; right: 8px; gap: 6px; }
+      .vid-controls .vid-btn { width: 32px; height: 32px; }
+      .vid-controls .vid-btn svg { width: 14px; height: 14px; }
+    }
+    .vid-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(11, 23, 38, 0.62);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      transition: transform 0.3s var(--spring), background 0.25s ease;
+    }
+    .vid-btn:hover { transform: scale(1.08); background: rgba(3, 105, 161, 0.85); }
+    .vid-btn svg { width: 18px; height: 18px; }
+
+    /* Trust Strip */
+    .trust-strip {
+      margin-top: 28px;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .trust-strip { grid-template-columns: repeat(4, 1fr); padding: 20px 24px; }
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .trust-icon {
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(20, 184, 166, 0.16));
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-icon svg { width: 18px; height: 18px; }
+
+    /* =====================================================================
+       SECTION HEADERS & REVEAL
+       ===================================================================== */
+    .section { padding: 48px 0; }
+    @media (min-width: 768px) { .section { padding: 62px 0; } }
+    .sec-head { text-align: center; max-width: 650px; margin: 0 auto 28px; }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .sec-sub { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.72s var(--ease-fluid), transform 0.78s var(--spring);
+    }
+    .rv.in { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* =====================================================================
+       FILTER BAR & PROJECT CARDS
+       ===================================================================== */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 820px) { .toolbar { flex-direction: row; } }
+
+    .filter-rail {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      gap: 4px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+    }
+    .filter-rail::-webkit-scrollbar { display: none; }
+    .filter-pill-bg {
+      position: absolute;
+      top: 5px; bottom: 5px; left: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-active-bg);
+      box-shadow: 0 10px 22px -8px rgba(3, 105, 161, 0.55);
+      transition: transform 0.42s var(--spring), width 0.42s var(--spring);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .filter-btn {
+      position: relative;
+      z-index: 2;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: color 0.28s ease;
+    }
+    .filter-btn.active { color: #fff; }
+    @media (max-width: 520px) {
+      .filter-btn { padding: 8px 12px; font-size: 12px; }
+    }
+
+    .search-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .search-box:focus-within {
+      background: var(--input-bg-focus);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+    }
+    .search-box svg { width: 16px; height: 16px; color: var(--ink-muted); flex-shrink: 0; }
+    .search-box input {
+      border: none; background: transparent; width: 100%;
+      font-size: 13px; outline: none;
+    }
+    .sort-select {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 720px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 26px; } }
+
+    .p-card {
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .p-card:hover {
+      box-shadow: var(--glass-shadow-hover);
+      border-color: var(--glass-highlight);
+    }
+    .p-card.hidden-card { display: none; }
+
+    /* Gallery inside card */
+    .gal-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #0b1c30, #134e5e);
+      overflow: hidden;
+      border-bottom: 1px solid var(--glass-border-subtle);
+    }
+    .gal-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      aspect-ratio: 16 / 9;
-      background: #e2e8f0;
     }
-    .gal::-webkit-scrollbar { display: none; }
-    .gal .slide {
+    .gal-track::-webkit-scrollbar { display: none; }
+    .gal-slide {
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      aspect-ratio: 16 / 9;
       scroll-snap-align: start;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #e2e8f0;
+      cursor: zoom-in;
     }
-    .gal img {
+    .gal-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      transition: transform 0.65s var(--ease-fluid);
     }
-    .empty-slot {
+    .p-card:hover .gal-slide img { transform: scale(1.045); }
+
+    .ph-card {
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
-      color: #475569;
-      font-size: 12px;
-      font-weight: 700;
       text-align: center;
-      padding: 12px;
+      padding: 20px;
+      color: #f0f9ff;
+      position: relative;
+      overflow: hidden;
     }
-    .gal-badge {
+    .ph-card::before {
+      content: "";
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      z-index: 10;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+    }
+    .ph-inner { position: relative; z-index: 2; }
+    .ph-icon {
+      width: 50px; height: 50px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+    }
+    .ph-icon svg { width: 24px; height: 24px; color: #bae6fd; }
+    .ph-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+    .ph-file {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(6, 13, 24, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #7dd3fc;
+    }
+
+    .card-top-badges {
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .cat-pill {
+      pointer-events: auto;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-dark-bg);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .fav-btn {
+      pointer-events: auto;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--pill-dark-bg);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: transform 0.32s var(--spring), background 0.25s ease, color 0.25s ease;
+    }
+    .fav-btn:hover { transform: scale(1.1); }
+    .fav-btn.saved { background: #e11d48; border-color: #fda4af; color: #fff; }
+    .fav-btn svg { width: 17px; height: 17px; }
+
+    .gal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(11, 23, 38, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: transform 0.28s var(--spring), background 0.22s ease;
+    }
+    .gal-arrow:hover { transform: translateY(-50%) scale(1.1); background: rgba(3, 105, 161, 0.9); }
+    .gal-arrow.prev { left: 10px; }
+    .gal-arrow.next { right: 10px; }
+    .gal-arrow svg { width: 16px; height: 16px; }
+
+    .gal-bottom {
+      position: absolute;
+      bottom: 12px; left: 12px; right: 12px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .gal-dots {
+      pointer-events: auto;
+      display: flex;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 23, 38, 0.52);
+      backdrop-filter: blur(10px);
+    }
+    .gal-dot {
+      width: 7px; height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: width 0.28s var(--spring), background 0.22s ease;
+    }
+    .gal-dot.active { width: 18px; background: #fff; }
+    .gal-count {
+      pointer-events: auto;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 23, 38, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      backdrop-filter: blur(6px);
     }
-    .gal-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-      color: #fff;
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+      position: relative;
+      z-index: 4;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .status-tag.sky {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.3);
+      color: var(--accent);
+    }
+    .approval-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .p-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--ink);
+    }
+    .p-loc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .p-loc svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+
+    .p-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hl-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .p-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .p-price-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .p-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .p-actions { display: flex; gap: 8px; }
+    .p-actions .btn-glass { padding: 9px 15px; font-size: 12.5px; }
+    .p-actions .btn-primary { padding: 9px 15px; font-size: 12.5px; }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 24px;
+      border-radius: var(--radius-lg);
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================================
+       INTERACTIVE EMI CALCULATOR
+       ===================================================================== */
+    .emi-card {
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .emi-card { grid-template-columns: 1.15fr 0.85fr; padding: 34px 38px; gap: 38px; }
+    }
+    .slider-group { margin-bottom: 18px; }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .slider-label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+    .slider-val {
       font-size: 15px;
-      line-height: 1;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .lg-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent) var(--pct, 50%), var(--chart-track) var(--pct, 50%));
+      outline: none;
+      cursor: pointer;
+    }
+    .lg-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(3, 105, 161, 0.45);
+      transition: transform 0.25s var(--spring);
+    }
+    .lg-range::-webkit-slider-thumb:hover { transform: scale(1.18); }
+    .lg-range::-moz-range-thumb {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(3, 105, 161, 0.45);
+    }
+
+    .emi-output {
+      border-radius: 24px;
+      padding: 24px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .donut-wrap { position: relative; width: 170px; height: 170px; }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-center small { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .donut-center strong { font-family: var(--font-display); font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .emi-breakdown {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+    .emi-stat {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .emi-stat small { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+    .emi-stat b { display: block; font-size: 13.5px; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .swatch { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* =====================================================================
+       REQUIREMENT FORM
+       ===================================================================== */
+    .req-card {
+      border-radius: var(--radius-xl);
+      padding: 26px;
+    }
+    @media (min-width: 768px) { .req-card { padding: 38px 42px; } }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .sel-chip {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: all 0.28s var(--spring);
+    }
+    .sel-chip:hover { transform: translateY(-2px); }
+    .sel-chip.active {
+      background: var(--chip-active-bg);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -6px rgba(3, 105, 161, 0.5);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.span-2 { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+    .lg-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .lg-input:focus {
+      background: var(--input-bg-focus);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+    }
+    .form-preview {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--chip-bg);
+      border: 1px dashed var(--glass-border);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      white-space: pre-line;
+    }
+    .form-preview strong { color: var(--accent); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .form-actions .btn-primary { flex: 1; min-width: 220px; padding: 14px 22px; font-size: 14.5px; }
+
+    /* =====================================================================
+       ABOUT & CONTACT
+       ===================================================================== */
+    .about-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .about-card { grid-template-columns: 1.05fr 0.95fr; padding: 42px; gap: 40px; }
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat-tile {
+      padding: 22px 16px;
+      border-radius: 22px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      transition: transform 0.35s var(--spring);
+    }
+    .stat-tile:hover { transform: translateY(-4px) scale(1.02); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-lbl { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-top: 6px; }
+
+    .contact-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      text-align: center;
+    }
+    @media (min-width: 820px) {
+      .contact-card { flex-direction: row; text-align: left; padding: 34px 40px; }
+    }
+    .contact-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    footer {
+      padding: 26px 0 42px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       MODALS, LIGHTBOX, SHORTLIST DRAWER & TOAST
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-fluid);
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 32px 80px -18px rgba(0, 0, 0, 0.45);
+      transform: translateY(28px) scale(0.95);
+      transition: transform 0.42s var(--spring);
+      position: relative;
+    }
+    .overlay.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px -44px 0;
+      z-index: 10;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--pill-dark-bg);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(4px);
+      transition: transform 0.3s var(--spring);
     }
-    .gal-dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: flex;
-      gap: 4px;
-      max-width: 65%;
+    .modal-close:hover { transform: scale(1.1) rotate(90deg); }
+    .modal-close svg { width: 18px; height: 18px; }
+    .modal-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b1c30;
+      position: relative;
       overflow: hidden;
     }
-    .gal-dots button {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      transition: width 0.2s ease, background 0.2s ease;
+    .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px 0;
+      overflow-x: auto;
+    }
+    .modal-thumb {
+      width: 74px; height: 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
       flex-shrink: 0;
+      background: #0f2942;
+      color: #bae6fd;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, transform 0.25s var(--spring);
     }
-    .gal-dots button.active {
-      width: 14px;
-      background: #fff;
+    .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-thumb.active { border-color: var(--accent-bright); transform: scale(1.06); }
+    .modal-body { padding: 20px 24px 26px; }
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 16px 0 22px;
+    }
+    @media (min-width: 560px) { .amenity-grid { grid-template-columns: repeat(3, 1fr); } }
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .amenity-item svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+    /* Drawer for Shortlist */
+    .drawer-overlay { justify-content: flex-end; padding: 0; }
+    .drawer-panel {
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      border-radius: 28px 0 0 28px;
+      background: var(--glass-bg-strong);
+      border-left: 1px solid var(--glass-border);
+      backdrop-filter: blur(32px) saturate(200%);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.42s var(--ease-fluid);
+    }
+    .drawer-overlay.open .drawer-panel { transform: translateX(0); }
+    .saved-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .saved-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .chip-on { background: linear-gradient(135deg, #0284c7, #1d4ed8) !important; color: #fff !important; border-color: transparent !important; }
+    /* Lightbox */
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .lightbox-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0b1c30;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    .lightbox-frame img { width: 100%; height: 100%; object-fit: contain; background: #060d18; }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 6px;
+    }
 
-    /* Floating WhatsApp Ping */
+    /* Floating WhatsApp FAB */
     .fab {
-      position: fixed; right: 18px; bottom: 20px; z-index: 60; width: 58px; height: 58px;
-      border-radius: 50%; background: #1fb457; display: grid; place-items: center;
-      box-shadow: 0 10px 24px rgba(31,180,87,.45);
-      animation: waPing 1.9s infinite;
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 70;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.6);
+      animation: waPulse 2.1s infinite;
+      transition: transform 0.32s var(--spring);
     }
-    @keyframes waPing { 0% { box-shadow: 0 0 0 0 rgba(31,180,87,.65); } 100% { box-shadow: 0 0 0 20px rgba(31,180,87,0); } }
+    .fab:hover { transform: scale(1.1) translateY(-3px); }
+    .fab svg { width: 28px; height: 28px; fill: currentColor; }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6), 0 14px 30px -6px rgba(22, 163, 74, 0.5); }
+      75% { box-shadow: 0 0 0 18px rgba(34, 197, 94, 0), 0 14px 30px -6px rgba(22, 163, 74, 0.5); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0), 0 14px 30px -6px rgba(22, 163, 74, 0.5); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 23, 38, 0.88);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.38s var(--spring);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .rv { opacity: 1 !important; transform: none !important; }
+      .spring-word { opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+<body>
+  <!-- Scroll Progress -->
+  <div id="scrollBar" aria-hidden="true"></div>
 
-  <div id="scrollBar"></div>
+  <!-- Ambient Liquid Mesh Orbs -->
+  <div class="ambient-stage" id="ambientStage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
 
-  <!-- 1. SINGLE FIXED FROSTED NAVBAR -->
-  <header class="navbar-glass fixed top-0 left-0 right-0 z-50 h-[68px]">
-    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-      <a href="#home" class="flex items-center gap-2.5 shrink-0">
-        <img src="img1.jpg" alt="Anantapur Prime Properties Logo" class="w-10 h-10 rounded-xl object-cover border border-white shadow-sm" />
-        <div class="leading-tight">
-          <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">ANANTAPUR</div>
-          <div class="text-[10px] font-bold tracking-[0.16em] text-sky-600 uppercase">PRIME PROPERTIES</div>
+  <!-- 1. FLOATING LIQUID GLASS NAVBAR -->
+  <header class="nav-shell" id="navShell">
+    <div class="nav-bar">
+      <a href="#home" class="brand" aria-label="Anantapur Prime Properties Home">
+        <div class="logo-wrap" id="brandLogo">
+          <img src="img1.jpg" alt="Anantapur Prime Properties Logo" onerror="this.remove(); document.getElementById('brandLogo').innerHTML='<span class=&quot;logo-fallback&quot;>AP</span>';" />
+        </div>
+        <div>
+          <div class="brand-title">ANANTAPUR</div>
+          <div class="brand-sub">Prime Properties</div>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
-        <a href="#home" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700">Home</a>
-        <a href="#properties" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700">Projects</a>
-        <a href="#requirement" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700">Requirement</a>
-        <a href="#about" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700">About</a>
-        <a href="#contact" class="px-3.5 py-2 rounded-full hover:bg-sky-50 hover:text-sky-700">Contact</a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#home" class="active">Home</a>
+        <a href="#properties">Projects</a>
+        <a href="#emi">EMI Calc</a>
+        <a href="#requirement">Requirement</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener"
-           class="btn-shine px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-md">
-          WhatsApp Us
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="savedBtn" aria-label="Open saved properties shortlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-dot" id="savedCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark or light theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a href="https://wa.me/918074270701?text=Hi%2C%20I%20am%20interested%20in%20your%20properties." target="_blank" rel="noopener" class="btn-primary btn-nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+          WhatsApp
         </a>
-        <button id="menuToggle" type="button" aria-label="Menu"
-                class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+
+        <button type="button" class="icon-btn mobile-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden absolute top-[68px] left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xl px-4 py-3 space-y-1">
-      <a href="#home" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Home</a>
-      <a href="#properties" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Projects</a>
-      <a href="#requirement" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Requirement</a>
-      <a href="#about" class="mobile-link block px-4 py-2 rounded-xl font-semibold">About</a>
-      <a href="#contact" class="mobile-link block px-4 py-2 rounded-xl font-semibold">Contact</a>
-    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#home">Home <span>→</span></a>
+      <a href="#properties">Projects <span>→</span></a>
+      <a href="#emi">EMI Calculator <span>→</span></a>
+      <a href="#requirement">Share Requirement <span>→</span></a>
+      <a href="#about">About Us <span>→</span></a>
+      <a href="#contact">Contact <span>→</span></a>
+    </nav>
   </header>
 
-  <!-- 2. HERO WITH CLEAN 16:9 WELCOME VIDEO -->
-  <section id="home" class="pt-[86px] pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="mq mb-6">
-      <div class="mq-track">
-        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
-        <span>🏡 Duplex Villas</span><span>📐 Open Plots</span><span>🏠 Independent Houses</span><span>🏢 Apartments</span><span>🛋️ Interiors</span><span>📞 80742 70701</span>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
-      <div class="text-center lg:text-left space-y-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-sky-200 text-[11px] font-bold tracking-[0.14em] text-sky-700 uppercase">
-          <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-          Real Estate in Anantapur
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="ticker" aria-label="Featured property highlights">
+          <div class="ticker-track">
+            <span class="ticker-item"><span class="ticker-dot"></span>3BHK Duplex Villas — Rudrampeta NH-44</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>36 Acres Gated Plots — Near SK University</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Open Plots — Vadiyam Peta, NH-44</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>2BHK &amp; 3BHK Luxury Apartments</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>AHUDA &amp; RERA Approved Layouts</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Call / WhatsApp: +91 80742 70701</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>3BHK Duplex Villas — Rudrampeta NH-44</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>36 Acres Gated Plots — Near SK University</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Open Plots — Vadiyam Peta, NH-44</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>2BHK &amp; 3BHK Luxury Apartments</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>AHUDA &amp; RERA Approved Layouts</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Call / WhatsApp: +91 80742 70701</span>
+          </div>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-[52px] font-bold text-slate-900 leading-[1.08]">
-          <span class="spring-word" style="animation-delay:.06s">Find</span>
-          <span class="spring-word" style="animation-delay:.14s">Your</span>
-          <span class="spring-word" style="animation-delay:.22s">Dream</span><br class="hidden sm:block" />
-          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.3s">Property</span>
-          <span class="spring-word italic text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-700" style="animation-delay:.38s">in Anantapur</span>
-        </h1>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              Trusted Real Estate in Anantapur
+            </div>
 
-        <div id="rotWord" class="rot-word text-lg font-extrabold text-sky-700 min-h-[28px]">✨ <b>Duplex Villas</b></div>
+            <h1 class="hero-h1">
+              <span class="spring-word" style="animation-delay:0.06s">Find</span>
+              <span class="spring-word" style="animation-delay:0.13s">Your</span>
+              <span class="spring-word" style="animation-delay:0.2s">Dream</span><br />
+              <span class="spring-word grad-text" style="animation-delay:0.28s">Property</span>
+              <span class="spring-word grad-text" style="animation-delay:0.36s">in Anantapur</span>
+            </h1>
 
-        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto lg:mx-0">
-          Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across prime locations in Anantapur.
-        </p>
+            <div class="rot-pill" aria-live="polite">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span id="rotWord" class="rot-text">3BHK Duplex Villas</span>
+            </div>
 
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-          <a href="https://wa.me/918074270701?text=Please%20share%20available%20properties" target="_blank" rel="noopener"
-             class="btn-shine px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
-            Chat on WhatsApp →
-          </a>
-          <a href="tel:+918074270701"
-             class="px-6 py-3 rounded-full text-sm font-semibold text-slate-800 bg-white/90 border border-slate-200 shadow spring-hover">
-            📞 +91 80742 70701
-          </a>
-        </div>
-      </div>
+            <p class="hero-sub">
+              AHUDA &amp; RERA approved Residential Plots, Independent Houses, Duplex Villas, Apartments &amp; Modern Interiors across Anantapur's prime corridors.
+            </p>
 
-      <!-- Clean 16:9 Welcome Video Container -->
-      <div class="relative">
-        <div class="hero-video-wrap">
-          <img src="img1.jpg" alt="Anantapur Prime Properties" />
-          <video id="heroVid" src="welcome.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
-
-          <div class="glass-card rounded-xl px-3 py-1.5 absolute top-3 left-3 z-20">
-            <div class="text-[11px] font-extrabold text-sky-700">AHUDA Approved</div>
-            <div class="text-[10px] text-slate-600">10 Years Experience</div>
+            <div class="hero-ctas">
+              <a href="#properties" class="btn-primary">
+                Explore Projects
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a href="tel:+918074270701" class="btn-glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                +91 80742 70701
+              </a>
+            </div>
           </div>
 
-          <button type="button" id="sndBtn" aria-label="Toggle video sound"
-                  class="glass-card spring-hover absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center text-base shadow-lg z-20">
-            🔇
-          </button>
-        </div>
-      </div>
-    </div>
+          <!-- Liquid Glass 16:9 Showcase -->
+          <div class="lg-glass lg-sheen hero-media rv">
+            <div class="video-frame" id="heroVideoFrame">
+              <div class="hero-poster-fallback" id="heroPosterFallback" style="display:none;">
+                <div class="ph-icon" style="width:62px;height:62px;margin-bottom:14px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:30px;height:30px;"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                </div>
+                <div class="font-display" style="font-size:24px;font-weight:700;">Anantapur Prime Properties</div>
+                <div style="font-size:13px;color:#bae6fd;margin-top:6px;">Logo / Poster: <code style="background:rgba(0,0,0,.35);padding:2px 8px;border-radius:99px;">img1.jpg</code> &amp; <code style="background:rgba(0,0,0,.35);padding:2px 8px;border-radius:99px;">welcome.mp4</code></div>
+              </div>
+              <img src="img1.jpg" alt="Anantapur Prime Properties Showcase" onerror="this.remove(); document.getElementById('heroPosterFallback').style.display='flex';" />
+              <video id="heroVid" src="welcome.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.remove();"></video>
 
-    <div class="rv glass-card rounded-3xl p-4 sm:p-5 mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm font-bold text-slate-800">
-      <div>🏡 AHUDA Approved</div>
-      <div>🛡️ Ready for Registration</div>
-      <div>📍 Prime Locations</div>
-      <div>⭐ Trusted Partner</div>
-    </div>
-  </section>
+              <div class="hero-badge">
+                <strong>AHUDA Approved</strong>
+                <span>10+ Years Local Trust</span>
+              </div>
 
-  <!-- 3. PROJECTS SECTION -->
-  <section id="properties" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="rv text-center mb-6">
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Our Projects</h2>
-      <p class="text-slate-600 text-sm mt-1">Property రకం ఎంచుకోండి • Swipe images to view all photos.</p>
-    </div>
-
-    <div class="rv flex flex-wrap justify-center gap-2 mb-6" id="chips">
-      <button type="button" data-f="all" class="chip-on px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">All</button>
-      <button type="button" data-f="plots" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Plots</button>
-      <button type="button" data-f="villas" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Villas &amp; Houses</button>
-      <button type="button" data-f="apartment" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-card">Apartments</button>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid">
-      <!-- 1. DUPLEX VILLAS: img1, img2, img3 + 11 empty slots (img4..img14) -->
-      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="villas">
-        <div class="relative pic" data-key="duplex" data-imgs="img1.jpg,img2.jpg,img3.jpg" data-empty="11" data-empty-prefix="img" data-empty-start="4">
-          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Duplex Villa</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display text-xl font-bold">3BHK Duplex Villas</h3>
-          <p class="text-xs text-slate-600 mt-1">📍 Rudrampeta, NH-44, Near Sakshi Office</p>
-          <div class="flex justify-between text-xs font-semibold text-slate-700 mt-3 pb-3 border-b border-slate-200">
-            <span>East &amp; West Facing</span>
-            <span>AHUDA &amp; RERA</span>
+              <div class="vid-controls">
+                <button type="button" class="vid-btn" id="playBtn" aria-label="Play or pause welcome video">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 4v16M14 4v16"/></svg>
+                </button>
+                <button type="button" class="vid-btn" id="sndBtn" aria-label="Mute or unmute welcome video">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center justify-between mt-3">
-            <b class="font-display text-2xl text-sky-700">₹99 Lakhs*</b>
-            <a target="_blank" rel="noopener" href="https://wa.me/918074270701?text=I%20am%20interested%20in%20the%203BHK%20Duplex%20Villas"
-               class="w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold">→</a>
+        </div>
+
+        <!-- Trust Highlights Bar -->
+        <div class="lg-glass lg-sheen trust-strip rv">
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span>AHUDA &amp; RERA Approved</span>
           </div>
-          <details class="text-xs text-slate-600 mt-3">
-            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
-            <p class="mt-2 leading-relaxed">
-              ✨ Premium Living in the Heart of Anantapur<br>
-              💰 Launching Price: ₹99 Lakhs<br>
-              🏊 Swimming Pool • 🏋️ Gym • 🧘 Yoga Hall • 🎉 Banquet Hall<br>
-              🏸 Shuttle Court • 🎮 Indoor Games • 👶 Children’s Play Area<br>
-              💇 Ladies Spa &amp; Salon • 🛒 Departmental Store
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+            <span>Spot Registration Ready</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span>Prime NH-44 Locations</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <span>10+ Years Guidance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS SECTION -->
+    <section id="properties" class="section">
+      <div class="container">
+        <div class="sec-head rv">
+          <span class="sec-kicker">Featured Portfolio</span>
+          <h2 class="sec-title">Our Signature Projects</h2>
+          <p class="sec-sub">Property రకం ఎంచుకోండి • Swipe photos, tap to zoom, save favourites, or view complete amenities.</p>
+        </div>
+
+        <div class="toolbar rv">
+          <div class="lg-glass filter-rail" id="filterRail" role="tablist" aria-label="Filter projects by category">
+            <span class="filter-pill-bg" id="filterPillBg" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-f="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-f="plots" role="tab" aria-selected="false">Plots</button>
+            <button type="button" class="filter-btn" data-f="villas" role="tab" aria-selected="false">Villas &amp; Houses</button>
+            <button type="button" class="filter-btn" data-f="apartment" role="tab" aria-selected="false">Apartments</button>
+          </div>
+
+          <div class="search-sort">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Search Rudrampeta, SK, plot..." aria-label="Search projects" />
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Sort projects">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low</option>
+              <option value="high">Price: High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE EMI CALCULATOR -->
+    <section id="emi" class="section">
+      <div class="container">
+        <div class="sec-head rv">
+          <span class="sec-kicker">Smart Planning Tool</span>
+          <h2 class="sec-title">Home Loan &amp; EMI Calculator</h2>
+          <p class="sec-sub">Estimate your monthly payment instantly for Duplex Villas, Plots &amp; Apartments.</p>
+        </div>
+
+        <div class="lg-glass lg-sheen emi-card rv">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="emiPrice">Property Value</label>
+                <span class="slider-val" id="emiPriceVal">₹99 Lakhs</span>
+              </div>
+              <input id="emiPrice" type="range" min="15" max="200" step="1" value="99" class="lg-range" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="emiDown">Down Payment</label>
+                <span class="slider-val" id="emiDownVal">20% (₹19.8 L)</span>
+              </div>
+              <input id="emiDown" type="range" min="10" max="60" step="5" value="20" class="lg-range" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="emiRate">Interest Rate (p.a.)</label>
+                <span class="slider-val" id="emiRateVal">8.5%</span>
+              </div>
+              <input id="emiRate" type="range" min="7" max="12" step="0.1" value="8.5" class="lg-range" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="emiYears">Loan Tenure</label>
+                <span class="slider-val" id="emiYearsVal">20 Years</span>
+              </div>
+              <input id="emiYears" type="range" min="5" max="30" step="1" value="20" class="lg-range" />
+            </div>
+          </div>
+
+          <div class="emi-output">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" width="170" height="170" style="transform:rotate(-90deg);">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--chart-track)" stroke-width="12" />
+                <circle id="donutPrincipal" cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="150" style="transition:stroke-dashoffset 0.5s var(--ease-fluid);" />
+                <circle id="donutInterest" cx="60" cy="60" r="48" fill="none" stroke="var(--accent-2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="220" style="transition:stroke-dashoffset 0.5s var(--ease-fluid), transform 0.5s var(--ease-fluid); transform-origin:60px 60px;" />
+              </svg>
+              <div class="donut-center">
+                <small>Monthly EMI</small>
+                <strong id="emiMonthly">₹68,722</strong>
+              </div>
+            </div>
+
+            <div class="emi-breakdown">
+              <div class="emi-stat">
+                <small><span class="swatch" style="background:var(--accent)"></span>Loan Amount</small>
+                <b id="emiLoanVal">₹79.2 L</b>
+              </div>
+              <div class="emi-stat">
+                <small><span class="swatch" style="background:var(--accent-2)"></span>Total Interest</small>
+                <b id="emiIntVal">₹85.7 L</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REQUIREMENT FORM -->
+    <section id="requirement" class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="lg-glass lg-sheen req-card rv">
+          <div class="sec-head" style="margin-bottom:22px;">
+            <span class="sec-kicker">Instant Callback</span>
+            <h2 class="sec-title">Share Your Requirement</h2>
+            <p class="sec-sub">మీకు కావాల్సిన Property వివరాలు పంపండి — వెంటనే WhatsApp లో కలుద్దాం.</p>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">Property Type</div>
+          <div class="chip-group" id="typeChips">
+            <button type="button" class="sel-chip active" data-val="3BHK Duplex Villa">3BHK Duplex Villa</button>
+            <button type="button" class="sel-chip" data-val="Open Plot">Open Plot</button>
+            <button type="button" class="sel-chip" data-val="2BHK Independent House">2BHK Independent House</button>
+            <button type="button" class="sel-chip" data-val="Apartment (2BHK / 3BHK)">Apartment</button>
+            <button type="button" class="sel-chip" data-val="Modern Interiors">Modern Interiors</button>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">Budget Range</div>
+          <div class="chip-group" id="budgetChips">
+            <button type="button" class="sel-chip" data-val="₹15L – ₹30L">₹15L – ₹30L</button>
+            <button type="button" class="sel-chip active" data-val="₹30L – ₹60L">₹30L – ₹60L</button>
+            <button type="button" class="sel-chip" data-val="₹60L – ₹1 Cr">₹60L – ₹1 Cr</button>
+            <button type="button" class="sel-chip" data-val="₹1 Cr+">₹1 Cr+</button>
+          </div>
+
+          <form id="reqForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="reqName">Your Name / మీ పేరు *</label>
+                <input id="reqName" type="text" required placeholder="e.g. Rajesh Kumar" class="lg-input" />
+              </div>
+              <div class="field">
+                <label for="reqPhone">Phone Number / ఫోన్ నంబర్ *</label>
+                <input id="reqPhone" type="tel" required placeholder="e.g. 98765 43210" class="lg-input" />
+              </div>
+              <div class="field span-2">
+                <label for="reqMsg">Preferred Location / Facing / Notes</label>
+                <textarea id="reqMsg" rows="3" placeholder="e.g. NH-44, SK University, East Facing, Site Visit this weekend" class="lg-input"></textarea>
+              </div>
+            </div>
+
+            <div class="form-preview">
+              <strong>Live WhatsApp Preview</strong>
+              <span id="waPreview"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary btn-wa">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Z"/></svg>
+                Send Requirement on WhatsApp →
+              </button>
+              <button type="button" id="copyReqBtn" class="btn-glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy Summary
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="lg-glass lg-sheen about-card rv">
+          <div>
+            <span class="sec-kicker">About Us</span>
+            <h2 class="sec-title" style="text-align:left;">Trusted Real Estate Guidance in Anantapur</h2>
+            <p style="color:var(--ink-soft);font-size:15px;margin:14px 0 0;">
+              With a decade of local market experience, <strong style="color:var(--ink);">Anantapur Prime Properties</strong> helps families and investors find clear-title, AHUDA &amp; RERA approved open plots, duplex villas, independent houses, and apartments across Anantapur's fastest-growing corridors.
             </p>
-          </details>
+          </div>
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-tile">
+              <div class="stat-num" data-target="10" data-suffix="+">10+</div>
+              <div class="stat-lbl">Years Experience</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-num" data-target="36" data-suffix=" Ac">36 Ac</div>
+              <div class="stat-lbl">SK Gated Community</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-num">Clear</div>
+              <div class="stat-lbl">Title Guidance</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-num">End-to-End</div>
+              <div class="stat-lbl">Site Visit &amp; Registration</div>
+            </div>
+          </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- 2. PLOTS & 2BHK INDEPENDENT HOUSES (SK UNIVERSITY): sk1.jpg -->
-      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots villas">
-        <div class="relative pic" data-key="sk" data-imgs="sk1.jpg">
-          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Plots &amp; Houses</span>
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="section" style="padding-bottom:24px;">
+      <div class="container">
+        <div class="lg-glass lg-sheen contact-card rv">
+          <div>
+            <h2 class="sec-title" style="margin-bottom:6px;">Book a Free Site Visit Today</h2>
+            <p style="color:var(--ink-soft);font-size:14.5px;margin:0;">Anantapur, Andhra Pradesh • Open Daily 9:00 AM – 8:00 PM</p>
+          </div>
+          <div class="contact-btns">
+            <button type="button" id="copyPhoneBtn" class="btn-glass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              +91 80742 70701
+            </button>
+            <a href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20to%20book%20a%20free%20site%20visit" target="_blank" rel="noopener" class="btn-primary btn-wa" style="padding:12px 22px;font-size:14px;">
+              WhatsApp Site Visit →
+            </a>
+          </div>
         </div>
-        <div class="p-5">
-          <small class="text-emerald-700 font-bold text-xs">Newly Launched</small>
-          <h3 class="font-display text-xl font-bold mt-0.5">Premium Plots &amp; 2BHK Independent Houses</h3>
-          <p class="text-xs text-slate-600 mt-1">📍 SK University దగ్గర, అనంతపురం</p>
-          <p class="text-xs font-bold text-slate-800 mt-2">36 ఎకరాల Gated Community • AHUDA Approved</p>
-          <a href="https://wa.me/918074270701?text=SK%20University%20project%20details%20please" target="_blank" rel="noopener"
-             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
-          <details class="text-xs text-slate-600 mt-3">
-            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
-            <p class="mt-2 leading-relaxed">
-              🌳 36 ఎకరాల 100% Gated Community<br>
-              ✅ AHUDA Approved | Spot Registration రెడీ!<br>
-              🏢 5,200 sft Clubhouse • Swimming Pool • Gym • Banquet Hall<br>
-              🛣️ 60 ft Approach Road, 40 &amp; 30 ft Internal Roads<br>
-              🔒 24/7 Security • Parks &amp; Avenue Plantation
-            </p>
-          </details>
-        </div>
-      </article>
+      </div>
+    </section>
+  </main>
 
-      <!-- 3. VADIYAM PETA PLOTS -->
-      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="plots">
-        <div class="relative pic" data-key="vadiyam" data-imgs="sk1.jpg">
-          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Open Plots</span>
-        </div>
-        <div class="p-5">
-          <small class="text-emerald-700 font-bold text-xs">All Developments Completed</small>
-          <h3 class="font-display text-xl font-bold mt-0.5">Residential Plots near Vadiyam Peta, NH-44</h3>
-          <p class="text-xs text-slate-600 mt-1">📍 Vadiyam Peta, NH-44</p>
-          <p class="text-xs font-bold text-slate-800 mt-2">Plot Sizes: 3.44 &amp; 6.88 Cents</p>
-          <a href="https://wa.me/918074270701?text=Vadiyam%20Peta%20plot%20details%20please" target="_blank" rel="noopener"
-             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
-          <details class="text-xs text-slate-600 mt-3">
-            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
-            <p class="mt-2 leading-relaxed">
-              ✅ All Developments Completed • Ready for Registration<br>
-              📐 Plot Sizes: 3.44 &amp; 6.88 Cents<br>
-              🛣️ Direct access near NH-44, Vadiyam Peta<br>
-              ⚡ Electricity, Drainage, BT Roads &amp; Avenue Plantation
-            </p>
-          </details>
-        </div>
-      </article>
-
-      <!-- 4. APARTMENTS -->
-      <article class="rv glass-card rounded-3xl overflow-hidden spring-hover" data-c="apartment">
-        <div class="relative pic" data-key="apt" data-imgs="img1.jpg,img2.jpg">
-          <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Apartments</span>
-        </div>
-        <div class="p-5">
-          <small class="text-sky-700 font-bold text-xs">Prime Residential</small>
-          <h3 class="font-display text-xl font-bold mt-0.5">2BHK &amp; 3BHK Luxury Apartments</h3>
-          <p class="text-xs text-slate-600 mt-1">📍 Prime Locations, Anantapur</p>
-          <p class="text-xs font-bold text-slate-800 mt-2">Lift • Covered Parking • 24/7 Power Backup</p>
-          <a href="https://wa.me/918074270701?text=Apartment%20details%20please" target="_blank" rel="noopener"
-             class="inline-block mt-3 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600">WhatsApp లో వివరాలు →</a>
-          <details class="text-xs text-slate-600 mt-3">
-            <summary class="font-bold cursor-pointer text-slate-900">పూర్తి వివరాలు</summary>
-            <p class="mt-2 leading-relaxed">
-              🏢 Spacious 2BHK &amp; 3BHK Ventilated Flats<br>
-              🧭 Vaastu Compliant • Car Parking<br>
-              🏦 Bank Loan Facility Available<br>
-              🛋️ Custom Interior Design Support
-            </p>
-          </details>
-        </div>
-      </article>
+  <footer>
+    <div class="container">
+      © <span id="yr"></span> Anantapur Prime Properties. All rights reserved.
     </div>
-  </section>
-
-  <!-- 4. REQUIREMENT FORM (Sends directly to WhatsApp) -->
-  <section id="requirement" class="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-    <div class="rv glass-card rounded-3xl p-6 sm:p-8">
-      <div class="text-center mb-6">
-        <h2 class="font-display text-3xl font-bold text-slate-900">Share Your Requirement</h2>
-        <p class="text-slate-600 text-sm mt-1">మీకు కావాల్సిన Property వివరాలు పంపండి — వెంటనే WhatsApp లో కలుద్దాం.</p>
-      </div>
-
-      <form id="reqForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input id="reqName" type="text" required placeholder="Your Name / మీ పేరు"
-               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-        <input id="reqPhone" type="tel" required placeholder="Phone Number / ఫోన్ నంబర్"
-               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-        <select id="reqType"
-                class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
-          <option value="Open Plot">Open Plot</option>
-          <option value="3BHK Duplex Villa">3BHK Duplex Villa</option>
-          <option value="2BHK Independent House">2BHK Independent House</option>
-          <option value="Apartment">Apartment (2BHK / 3BHK)</option>
-          <option value="Interiors">Modern Interiors</option>
-        </select>
-        <input id="reqBudget" type="text" placeholder="Budget (e.g. ₹25L - ₹99L)"
-               class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-        <textarea id="reqMsg" rows="3" placeholder="Preferred Location or Notes (e.g. NH-44, SK University, East Facing)"
-                  class="sm:col-span-2 w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
-
-        <button type="submit"
-                class="btn-shine sm:col-span-2 w-full py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-sky-500 to-blue-700 shadow-lg spring-hover">
-          Send Requirement on WhatsApp →
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- 5. ABOUT SECTION -->
-  <section id="about" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="rv glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-      <div>
-        <div class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3">
-          About Us
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Trusted Real Estate Guidance in Anantapur</h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-          With a decade of local market experience, <strong>Anantapur Prime Properties</strong> helps families and investors find clear-title, AHUDA &amp; RERA approved open plots, duplex villas, independent houses, and apartments across Anantapur's fastest-growing corridors.
-        </p>
-      </div>
-      <div class="grid grid-cols-2 gap-4 text-center">
-        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
-          <div class="font-display text-3xl font-bold text-sky-700">10+</div>
-          <div class="text-xs font-semibold text-slate-600 mt-1">Years Experience</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
-          <div class="font-display text-3xl font-bold text-sky-700">Clear</div>
-          <div class="text-xs font-semibold text-slate-600 mt-1">Title Guidance</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
-          <div class="font-display text-3xl font-bold text-sky-700">AHUDA</div>
-          <div class="text-xs font-semibold text-slate-600 mt-1">Approved Layouts</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white/80 border border-slate-100 shadow-sm">
-          <div class="font-display text-3xl font-bold text-sky-700">End-to-End</div>
-          <div class="text-xs font-semibold text-slate-600 mt-1">Site Visit &amp; Registration</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CONTACT & FOOTER -->
-  <section id="contact" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-20">
-    <div class="rv glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="text-center md:text-left">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Book a Free Site Visit Today</h2>
-        <p class="text-slate-600 text-sm mt-1">📍 Anantapur, Andhra Pradesh • Open Daily 9:00 AM – 8:00 PM</p>
-      </div>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="tel:+918074270701"
-           class="px-5 py-3 rounded-full text-sm font-bold text-slate-800 bg-white border border-slate-200 shadow-sm spring-hover">
-          📞 +91 80742 70701
-        </a>
-        <a href="https://wa.me/918074270701?text=Hi%2C%20I%20would%20like%20to%20book%20a%20site%20visit" target="_blank" rel="noopener"
-           class="btn-shine px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-green-600 shadow-md spring-hover">
-          WhatsApp Site Visit →
-        </a>
-      </div>
-    </div>
-    <p class="text-center text-xs text-slate-500 mt-8">© <span id="yr"></span> Anantapur Prime Properties. All rights reserved.</p>
-  </section>
+  </footer>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/918074270701?text=Hi" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab">
-    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
-      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
-    </svg>
+    <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
   </a>
 
+  <!-- Project Detail Modal -->
+  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="detailClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Shortlist Drawer -->
+  <div class="overlay drawer-overlay" id="drawerOverlay" role="dialog" aria-modal="true" aria-label="Saved properties shortlist">
+    <div class="drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h3 class="font-display" style="margin:0;font-size:22px;">Saved Shortlist</h3>
+          <small style="color:var(--ink-muted);font-weight:600;">Send your favourites together on WhatsApp</small>
+        </div>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Close shortlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+      <button type="button" id="sendShortlistBtn" class="btn-primary btn-wa" style="width:100%;padding:14px;">
+        Send Shortlist on WhatsApp →
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div class="overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer">
+    <div class="lightbox-stage">
+      <div class="lightbox-bar">
+        <span id="lbCaption"></span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="lbCount"></span>
+          <button type="button" class="icon-btn" id="lbClose" aria-label="Close lightbox" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-frame" id="lbFrame">
+        <button type="button" class="gal-arrow prev" id="lbPrev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="lbMedia" style="width:100%;height:100%;"></div>
+        <button type="button" class="gal-arrow next" id="lbNext" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
+    /* =====================================================================
+       EASY CONFIGURATION — EDIT PROJECT IMAGES, PRICES & DETAILS HERE
+       Logo (favicon, header, hero poster): img1.jpg
+       Duplex Villas: duplex1.jpg, duplex2.jpg, duplex3.jpg
+       SK University Project: sk1.jpg
+       ===================================================================== */
+    const WA_NUMBER = '918074270701';
+    const PHONE_DISPLAY = '+91 80742 70701';
+
+    const PROJECTS = [
+      {
+        id: 'duplex',
+        categories: ['villas'],
+        badge: 'Duplex Villa',
+        status: 'Launching Now',
+        statusTone: 'emerald',
+        approval: 'AHUDA & RERA',
+        title: '3BHK Duplex Villas',
+        location: 'Rudrampeta, NH-44, Near Sakshi Office',
+        priceDisplay: '₹99 Lakhs*',
+        priceValue: 99,
+        priceLabel: 'Launching Price',
+        gradient: 'linear-gradient(145deg, #0b2239 0%, #0e4a6b 55%, #0f766e 100%)',
+        // Requested mapping: duplex1, duplex2, duplex3 (NOT img1!)
+        images: ['duplex1.jpg', 'duplex2.jpg', 'duplex3.jpg'],
+        highlights: ['East & West Facing', 'Swimming Pool', 'Clubhouse & Gym'],
+        summary: 'Premium living in the heart of Anantapur with modern resort-grade clubhouse amenities and excellent NH-44 connectivity.',
+        amenities: [
+          { icon: 'pool', label: 'Swimming Pool' },
+          { icon: 'gym', label: 'Fitness Gym' },
+          { icon: 'yoga', label: 'Yoga Hall' },
+          { icon: 'hall', label: 'Banquet Hall' },
+          { icon: 'court', label: 'Shuttle Court' },
+          { icon: 'game', label: 'Indoor Games' },
+          { icon: 'kids', label: 'Children’s Play Area' },
+          { icon: 'spa', label: 'Ladies Spa & Salon' },
+          { icon: 'store', label: 'Departmental Store' }
+        ],
+        waText: 'I am interested in the 3BHK Duplex Villas at Rudrampeta, NH-44.'
+      },
+      {
+        id: 'sk',
+        categories: ['plots', 'villas'],
+        badge: 'Plots & Houses',
+        status: 'Newly Launched',
+        statusTone: 'emerald',
+        approval: 'AHUDA Approved',
+        title: 'Premium Plots & 2BHK Independent Houses',
+        location: 'SK University దగ్గర, అనంతపురం',
+        priceDisplay: 'Call for Price',
+        priceValue: 35,
+        priceLabel: 'Spot Registration',
+        gradient: 'linear-gradient(145deg, #0a2e2c 0%, #0f5d55 55%, #0369a1 100%)',
+        // Requested mapping: sk1
+        images: ['sk1.jpg'],
+        highlights: ['36 Acres Gated', '5,200 sft Clubhouse', '60 ft Approach Road'],
+        summary: '36 ఎకరాల 100% Gated Community near SK University with spot registration ready, grand clubhouse, and wide black-top roads.',
+        amenities: [
+          { icon: 'tree', label: '36 Acres Gated Layout' },
+          { icon: 'shield', label: 'AHUDA Approved' },
+          { icon: 'hall', label: '5,200 sft Clubhouse' },
+          { icon: 'pool', label: 'Swimming Pool' },
+          { icon: 'gym', label: 'Gym & Banquet Hall' },
+          { icon: 'road', label: '60 / 40 / 30 ft Roads' },
+          { icon: 'lock', label: '24/7 Security' },
+          { icon: 'leaf', label: 'Parks & Plantation' }
+        ],
+        waText: 'SK University project (Plots & 2BHK Independent Houses) details please.'
+      },
+      {
+        id: 'vadiyam',
+        categories: ['plots'],
+        badge: 'Open Plots',
+        status: 'Developments Done',
+        statusTone: 'emerald',
+        approval: 'Registration Ready',
+        title: 'Residential Plots near Vadiyam Peta, NH-44',
+        location: 'Vadiyam Peta, NH-44',
+        priceDisplay: '3.44 & 6.88 Cents',
+        priceValue: 22,
+        priceLabel: 'Plot Sizes',
+        gradient: 'linear-gradient(145deg, #102a43 0%, #1d4e6f 55%, #047857 100%)',
+        images: ['sk1.jpg'],
+        highlights: ['All Works Completed', 'Direct NH-44 Access', 'BT Roads & Power'],
+        summary: 'All developments completed and ready for immediate registration with direct connectivity near NH-44, Vadiyam Peta.',
+        amenities: [
+          { icon: 'check', label: 'All Works Completed' },
+          { icon: 'ruler', label: '3.44 & 6.88 Cents' },
+          { icon: 'road', label: 'Direct NH-44 Access' },
+          { icon: 'bolt', label: 'Electricity Ready' },
+          { icon: 'drop', label: 'Underground Drainage' },
+          { icon: 'leaf', label: 'Avenue Plantation' }
+        ],
+        waText: 'Vadiyam Peta open plot details please.'
+      },
+      {
+        id: 'apt',
+        categories: ['apartment'],
+        badge: 'Apartments',
+        status: 'Prime Residential',
+        statusTone: 'sky',
+        approval: 'Bank Loan Available',
+        title: '2BHK & 3BHK Luxury Apartments',
+        location: 'Prime Locations, Anantapur',
+        priceDisplay: 'Call for Price',
+        priceValue: 55,
+        priceLabel: 'Ready / Ongoing',
+        gradient: 'linear-gradient(145deg, #111c3d 0%, #1d4ed8 58%, #0284c7 100%)',
+        images: ['img1.jpg', 'img2.jpg'],
+        highlights: ['Vaastu Compliant', 'Covered Parking', '24/7 Power Backup'],
+        summary: 'Spacious, well-ventilated 2BHK & 3BHK flats across prime residential areas with lift, covered parking, and custom interior support.',
+        amenities: [
+          { icon: 'building', label: '2BHK & 3BHK Flats' },
+          { icon: 'compass', label: 'Vaastu Compliant' },
+          { icon: 'car', label: 'Covered Car Parking' },
+          { icon: 'bolt', label: '24/7 Power Backup' },
+          { icon: 'bank', label: 'Bank Loan Support' },
+          { icon: 'sofa', label: 'Interior Design Support' }
+        ],
+        waText: '2BHK & 3BHK Apartment details please.'
+      }
+    ];
+
+    const ICONS = {
+      pool: '<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M6 12V6a2 2 0 0 1 2-2"/><path d="M14 12V6a2 2 0 0 1 2-2"/>',
+      gym: '<path d="m6.5 6.5 11 11"/><path d="m21 21-1-1m-17-17 1 1m14 0 3 3M3 18l3 3m-3-3 1.5-1.5M18 3l-1.5 1.5"/>',
+      yoga: '<circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 4m4-4 4 4M5 12h14"/>',
+      hall: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/>',
+      court: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>',
+      game: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4m7-1h.01M18 11h.01"/>',
+      kids: '<circle cx="12" cy="5" r="3"/><path d="M12 8v5m-5-2h10m-5 2-3 7m3-7 3 7"/>',
+      spa: '<path d="M12 22c4-3 7-7 7-12-3 0-5 1-7 3-2-2-4-3-7-3 0 5 3 9 7 12Z"/>',
+      store: '<path d="M3 9h18l-1-5H4L3 9Z"/><path d="M5 9v11h14V9"/>',
+      tree: '<path d="M12 22v-6m0 0-5-5h10l-5 5Z"/><path d="m12 3-4 5h8l-4-5Z"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+      road: '<path d="M5 22 9 2m6 0 4 20M12 6v2m0 4v2m0 4v2"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>',
+      check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      ruler: '<path d="M21 7 7 21l-4-4L17 3l4 4Z"/><path d="m14 6 2 2m-5 1 2 2m-5 1 2 2"/>',
+      bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>',
+      drop: '<path d="M12 2.69 5.66 9.03a7 7 0 1 0 12.68 0Z"/>',
+      building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01"/>',
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      car: '<path d="M5 17h14v-5l-2-5H7l-2 5v5Z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>',
+      bank: '<path d="M3 10h18L12 3 3 10Z"/><path d="M5 10v8m5-8v8m4-8v8m5-8v8M2 21h20"/>',
+      sofa: '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/>'
+    };
+
+    const svgIcon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.check}</svg>`;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none)').matches;
+
     // Footer Year
     document.getElementById('yr').textContent = new Date().getFullYear();
 
-    // Scroll Progress Bar
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // Theme Toggle (Light Pearl Glass <-> Midnight Obsidian Glass)
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const MOON = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+    function applyTheme(t) {
+      htmlEl.dataset.theme = t;
+      themeIcon.innerHTML = t === 'dark' ? SUN : MOON;
+      try { localStorage.setItem('app-theme', t); } catch {}
+    }
+    try {
+      const saved = localStorage.getItem('app-theme');
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    } catch {}
+    themeBtn.addEventListener('click', () => {
+      applyTheme(htmlEl.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Pause ambient orbs when tab hidden
+    const ambientStage = document.getElementById('ambientStage');
+    document.addEventListener('visibilitychange', () => {
+      ambientStage.classList.toggle('ambient-paused', document.hidden);
+    });
+
+    // Scroll Progress + Floating Navbar Morph + Active Nav Indicator
     const scrollBar = document.getElementById('scrollBar');
+    const navShell = document.getElementById('navShell');
+    const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
+    const navIndicator = document.getElementById('navIndicator');
+
+    function moveNavIndicator(activeEl) {
+      if (!activeEl || window.innerWidth < 960) return;
+      navIndicator.style.width = `${activeEl.offsetWidth}px`;
+      navIndicator.style.transform = `translateX(${activeEl.offsetLeft - 4}px)`;
+    }
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(a => {
+            const match = a.getAttribute('href') === `#${id}`;
+            a.classList.toggle('active', match);
+            if (match) moveNavIndicator(a);
+          });
+        }
+      });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => navObserver.observe(s));
+    window.addEventListener('resize', () => {
+      const active = navLinks.find(a => a.classList.contains('active')) || navLinks[0];
+      moveNavIndicator(active);
+      moveFilterPill(document.querySelector('.filter-btn.active'));
+    });
+    setTimeout(() => moveNavIndicator(navLinks[0]), 60);
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
-      const pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      const pct = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
       scrollBar.style.transform = `scaleX(${pct})`;
+      navShell.classList.toggle('scrolled', h.scrollTop > 30);
     }, { passive: true });
 
-    // Mobile Menu Toggle
+    // Mobile Menu
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
-    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-link').forEach(link =>
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'))
-    );
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
 
-    // Rotating Hero Word
-    const words = ['Duplex Villas', 'Open Plots', 'Independent Houses', 'Apartments', 'Modern Interiors'];
+    // Hero Rotating Word
+    const heroWords = ['3BHK Duplex Villas', 'Open Plots (NH-44)', 'Independent Houses', 'Luxury Apartments', 'Modern Interiors'];
     let wi = 0;
     const rotWord = document.getElementById('rotWord');
-    setInterval(() => {
-      wi = (wi + 1) % words.length;
-      rotWord.innerHTML = `✨ <b>${words[wi]}</b>`;
-    }, 2400);
+    if (!reducedMotion) {
+      setInterval(() => {
+        wi = (wi + 1) % heroWords.length;
+        rotWord.style.animation = 'none';
+        void rotWord.offsetWidth;
+        rotWord.textContent = heroWords[wi];
+        rotWord.style.animation = '';
+      }, 2500);
+    }
 
-    // Hero Video Sound Toggle
+    // Hero Video Controls
     const heroVid = document.getElementById('heroVid');
     const sndBtn = document.getElementById('sndBtn');
+    const playBtn = document.getElementById('playBtn');
     if (sndBtn) {
       sndBtn.addEventListener('click', () => {
-        if (!heroVid || !document.body.contains(heroVid)) return;
+        if (!heroVid || !document.body.contains(heroVid)) return showToast('Welcome video file not uploaded yet');
         heroVid.muted = !heroVid.muted;
-        sndBtn.textContent = heroVid.muted ? '🔇' : '🔊';
+        sndBtn.innerHTML = heroVid.muted
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      });
+    }
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        if (!heroVid || !document.body.contains(heroVid)) return showToast('Add welcome.mp4 to enable video playback');
+        if (heroVid.paused) {
+          heroVid.play();
+          playBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 4v16M14 4v16"/></svg>';
+        } else {
+          heroVid.pause();
+          playBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+        }
       });
     }
 
     // Scroll Reveal Observer
-    const io = new IntersectionObserver((entries) => {
+    const rvObserver = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add('in');
-          io.unobserve(e.target);
+          rvObserver.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => rvObserver.observe(el));
 
-    // 16:9 Swipeable Card Galleries + Empty Slots + Live Number Counter
-    document.querySelectorAll('.pic').forEach(box => {
-      const key = box.dataset.key || 'Property';
-      const baseImgs = (box.dataset.imgs || '').split(',').map(s => s.trim()).filter(Boolean);
-      const emptyCount = parseInt(box.dataset.empty || '0', 10);
-      const emptyPrefix = box.dataset.emptyPrefix || 'img';
-      const emptyStart = parseInt(box.dataset.emptyStart || '1', 10);
+    // Specular Glass Mouse-Tracking Sheen & Subtle 3D Tilt
+    function bindGlassEffects(scope = document) {
+      if (isTouch || reducedMotion) return;
+      scope.querySelectorAll('.lg-sheen').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          if (card.classList.contains('p-card')) {
+            const rx = ((y / r.height) - 0.5) * -5;
+            const ry = ((x / r.width) - 0.5) * 5;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+          }
+        });
+        card.addEventListener('pointerleave', () => {
+          if (card.classList.contains('p-card')) card.style.transform = '';
+        });
+      });
+    }
 
-      const allItems = [...baseImgs];
-      for (let k = 0; k < emptyCount; k++) {
-        allItems.push(`${emptyPrefix}${emptyStart + k}.jpg`);
+    // Shortlist / Saved State
+    let savedIds = [];
+    try { savedIds = JSON.parse(localStorage.getItem('app-saved') || '[]'); } catch {}
+    function persistSaved() {
+      try { localStorage.setItem('app-saved', JSON.stringify(savedIds)); } catch {}
+      const badge = document.getElementById('savedCount');
+      badge.textContent = savedIds.length;
+      badge.classList.toggle('show', savedIds.length > 0);
+      renderSavedDrawer();
+    }
+
+    // Build Architectural Placeholder Markup
+    function placeholderHTML(proj, src, idx) {
+      return `
+        <div class="ph-card" style="background:${proj.gradient}">
+          <div class="ph-inner">
+            <div class="ph-icon">${svgIcon(proj.id === 'duplex' ? 'hall' : proj.id === 'apt' ? 'building' : 'tree')}</div>
+            <div class="ph-title">${proj.badge} — Photo ${idx + 1}</div>
+            <div class="ph-file">${src}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Projects
+    const grid = document.getElementById('projectsGrid');
+    function renderProjects() {
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.f || 'all';
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = PROJECTS.filter(p => {
+        const matchCat = activeFilter === 'all' || p.categories.includes(activeFilter);
+        const hay = `${p.title} ${p.location} ${p.badge} ${p.highlights.join(' ')} ${p.summary}`.toLowerCase();
+        return matchCat && (!query || hay.includes(query));
+      });
+      if (sort === 'low') list.sort((a, b) => a.priceValue - b.priceValue);
+      if (sort === 'high') list.sort((a, b) => b.priceValue - a.priceValue);
+
+      if (!list.length) {
+        const safeQ = query.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+        grid.innerHTML = `<div class="lg-glass no-results">No projects matched "<strong>${safeQ}</strong>". Try clearing the filter.</div>`;
+        return;
       }
 
-      const gal = document.createElement('div');
-      gal.className = 'gal';
+      grid.innerHTML = list.map(p => {
+        const isSaved = savedIds.includes(p.id);
+        const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(p.waText)}`;
+        const multi = p.images.length > 1;
+        return `
+          <article class="lg-glass lg-sheen p-card rv in" data-id="${p.id}">
+            <div class="gal-shell">
+              <div class="card-top-badges">
+                <span class="cat-pill">${p.badge}</span>
+                <button type="button" class="fav-btn ${isSaved ? 'saved' : ''}" data-fav="${p.id}" aria-label="${isSaved ? 'Remove from shortlist' : 'Save to shortlist'}">
+                  <svg viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </button>
+              </div>
+              <div class="gal-track" data-track="${p.id}">
+                ${p.images.map((src, i) => `
+                  <div class="gal-slide" data-lb-proj="${p.id}" data-lb-idx="${i}">
+                    <img src="${src}" alt="${p.title} - photo ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}"
+                         onerror="this.parentElement.innerHTML = window.__ph('${p.id}', '${src}', ${i});" />
+                  </div>
+                `).join('')}
+              </div>
+              ${multi ? `
+                <button type="button" class="gal-arrow prev" data-dir="-1" data-for="${p.id}" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="gal-arrow next" data-dir="1" data-for="${p.id}" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <div class="gal-bottom">
+                  <div class="gal-dots" data-dots="${p.id}">
+                    ${p.images.map((_, i) => `<button type="button" class="gal-dot ${i === 0 ? 'active' : ''}" data-go="${i}" data-for="${p.id}" aria-label="Photo ${i + 1}"></button>`).join('')}
+                  </div>
+                  <span class="gal-count" data-count="${p.id}">1 / ${p.images.length}</span>
+                </div>
+              ` : `
+                <div class="gal-bottom" style="justify-content:flex-end;">
+                  <span class="gal-count">1 / 1</span>
+                </div>
+              `}
+            </div>
 
-      allItems.forEach((src, i) => {
-        const slide = document.createElement('div');
-        slide.className = 'slide';
+            <div class="card-body">
+              <div class="status-row">
+                <span class="status-tag ${p.statusTone === 'sky' ? 'sky' : ''}">${p.status}</span>
+                <span class="approval-tag">${p.approval}</span>
+              </div>
+              <h3 class="p-title">${p.title}</h3>
+              <div class="p-loc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>${p.location}</span>
+              </div>
+              <div class="p-highlights">
+                ${p.highlights.map(h => `<span class="hl-chip">${h}</span>`).join('')}
+              </div>
+              <div class="p-footer">
+                <div>
+                  <div class="p-price-label">${p.priceLabel}</div>
+                  <div class="p-price">${p.priceDisplay}</div>
+                </div>
+                <div class="p-actions">
+                  <button type="button" class="btn-glass" data-detail="${p.id}">Details</button>
+                  <a href="${waUrl}" target="_blank" rel="noopener" class="btn-primary">Enquire →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
 
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = `${key} photo ${i + 1}`;
-        img.loading = i === 0 ? 'eager' : 'lazy';
-        img.onerror = () => {
-          img.remove();
-          const ph = document.createElement('div');
-          ph.className = 'empty-slot';
-          ph.innerHTML = `<div class="text-sky-700 text-sm mb-1">📷 Slot ${i + 1}</div><div>Upload <code>${src}</code></div>`;
-          slide.appendChild(ph);
-        };
-
-        slide.appendChild(img);
-        gal.appendChild(slide);
-      });
-      box.appendChild(gal);
-
-      if (allItems.length > 1) {
-        const badge = document.createElement('span');
-        badge.className = 'gal-badge';
-        badge.textContent = `1 / ${allItems.length}`;
-        box.appendChild(badge);
-
-        const prev = document.createElement('button');
-        prev.type = 'button';
-        prev.className = 'gal-btn left-2.5';
-        prev.setAttribute('aria-label', 'Previous image');
-        prev.textContent = '‹';
-
-        const next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'gal-btn right-2.5';
-        next.setAttribute('aria-label', 'Next image');
-        next.textContent = '›';
-
-        const dotsWrap = document.createElement('div');
-        dotsWrap.className = 'gal-dots';
-        const dots = allItems.map((_, i) => {
-          const d = document.createElement('button');
-          d.type = 'button';
-          d.setAttribute('aria-label', `Go to image ${i + 1}`);
-          if (i === 0) d.classList.add('active');
-          d.addEventListener('click', () => {
-            gal.scrollTo({ left: i * gal.clientWidth, behavior: 'smooth' });
-          });
-          dotsWrap.appendChild(d);
-          return d;
-        });
-
-        const syncIndex = () => {
-          const idx = Math.min(
-            allItems.length - 1,
-            Math.max(0, Math.round(gal.scrollLeft / (gal.clientWidth || 1)))
-          );
-          badge.textContent = `${idx + 1} / ${allItems.length}`;
+      // Wire Galleries
+      grid.querySelectorAll('.gal-track').forEach(track => {
+        const id = track.dataset.track;
+        const proj = PROJECTS.find(x => x.id === id);
+        if (!proj || proj.images.length < 2) return;
+        const countEl = grid.querySelector(`[data-count="${id}"]`);
+        const dots = Array.from(grid.querySelectorAll(`[data-dots="${id}"] .gal-dot`));
+        track.addEventListener('scroll', () => {
+          const idx = Math.min(proj.images.length - 1, Math.max(0, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+          if (countEl) countEl.textContent = `${idx + 1} / ${proj.images.length}`;
           dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-        };
+        }, { passive: true });
+      });
 
-        prev.addEventListener('click', () => {
-          const cur = Math.round(gal.scrollLeft / (gal.clientWidth || 1));
-          const target = (cur - 1 + allItems.length) % allItems.length;
-          gal.scrollTo({ left: target * gal.clientWidth, behavior: 'smooth' });
+      grid.querySelectorAll('.gal-arrow').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.for;
+          const dir = parseInt(btn.dataset.dir, 10);
+          const track = grid.querySelector(`[data-track="${id}"]`);
+          const proj = PROJECTS.find(x => x.id === id);
+          if (!track || !proj) return;
+          const cur = Math.round(track.scrollLeft / (track.clientWidth || 1));
+          const next = (cur + dir + proj.images.length) % proj.images.length;
+          track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
         });
-        next.addEventListener('click', () => {
-          const cur = Math.round(gal.scrollLeft / (gal.clientWidth || 1));
-          const target = (cur + 1) % allItems.length;
-          gal.scrollTo({ left: target * gal.clientWidth, behavior: 'smooth' });
-        });
+      });
 
-        gal.addEventListener('scroll', syncIndex, { passive: true });
-        box.appendChild(prev);
-        box.appendChild(next);
-        box.appendChild(dotsWrap);
+      grid.querySelectorAll('.gal-dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const track = grid.querySelector(`[data-track="${dot.dataset.for}"]`);
+          const go = parseInt(dot.dataset.go, 10);
+          if (track) track.scrollTo({ left: go * track.clientWidth, behavior: 'smooth' });
+        });
+      });
+
+      grid.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.fav;
+          if (savedIds.includes(id)) {
+            savedIds = savedIds.filter(x => x !== id);
+            showToast('Removed from shortlist');
+          } else {
+            savedIds.push(id);
+            showToast('Saved to shortlist!');
+          }
+          persistSaved();
+          renderProjects();
+        });
+      });
+
+      grid.querySelectorAll('[data-detail]').forEach(btn => {
+        btn.addEventListener('click', () => openDetailModal(btn.dataset.detail));
+      });
+
+      grid.querySelectorAll('[data-lb-proj]').forEach(slide => {
+        slide.addEventListener('click', () => openLightbox(slide.dataset.lbProj, parseInt(slide.dataset.lbIdx, 10)));
+      });
+
+      bindGlassEffects(grid);
+    }
+
+    window.__ph = (id, src, idx) => {
+      const p = PROJECTS.find(x => x.id === id);
+      return p ? placeholderHTML(p, src, idx) : '';
+    };
+
+    // Animated Sliding Filter Pill Bar
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const filterPillBg = document.getElementById('filterPillBg');
+    function moveFilterPill(active) {
+      if (!active) return;
+      filterPillBg.style.width = `${active.offsetWidth}px`;
+      filterPillBg.style.transform = `translateX(${active.offsetLeft - 5}px)`;
+    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        moveFilterPill(btn);
+        renderProjects();
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', renderProjects);
+    document.getElementById('sortSelect').addEventListener('change', renderProjects);
+
+    // Detail Modal
+    const detailOverlay = document.getElementById('detailOverlay');
+    const modalContent = document.getElementById('modalContent');
+    function openDetailModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(p.waText)}`;
+      modalContent.innerHTML = `
+        <div class="modal-hero" id="modalHero">
+          <img src="${p.images[0]}" alt="${p.title}" onerror="this.parentElement.innerHTML = window.__ph('${p.id}', '${p.images[0]}', 0);" />
+        </div>
+        ${p.images.length > 1 ? `
+          <div class="modal-thumbs">
+            ${p.images.map((src, i) => `
+              <button type="button" class="modal-thumb ${i === 0 ? 'active' : ''}" data-mt-src="${src}" data-mt-idx="${i}">
+                <img src="${src}" alt="Thumb ${i + 1}" onerror="this.parentElement.textContent='${src.replace('.jpg', '')}';" />
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div class="modal-body">
+          <div class="status-row" style="margin-bottom:8px;">
+            <span class="status-tag ${p.statusTone === 'sky' ? 'sky' : ''}">${p.status}</span>
+            <span class="approval-tag">${p.approval}</span>
+          </div>
+          <h3 class="font-display" id="modalTitle" style="margin:0;font-size:1.75rem;">${p.title}</h3>
+          <div class="p-loc" style="margin-top:6px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>${p.location}</span>
+          </div>
+          <p style="color:var(--ink-soft);font-size:14.5px;margin:14px 0 6px;">${p.summary}</p>
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-top:18px;">Amenities &amp; Highlights</div>
+          <div class="amenity-grid">
+            ${p.amenities.map(a => `<div class="amenity-item">${svgIcon(a.icon)}<span>${a.label}</span></div>`).join('')}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid var(--divider);">
+            <div>
+              <div class="p-price-label">${p.priceLabel}</div>
+              <div class="p-price">${p.priceDisplay}</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="tel:+${WA_NUMBER}" class="btn-glass">Call Now</a>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn-primary btn-wa">WhatsApp Details →</a>
+            </div>
+          </div>
+        </div>
+      `;
+      modalContent.querySelectorAll('.modal-thumb').forEach(th => {
+        th.addEventListener('click', () => {
+          modalContent.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+          th.classList.add('active');
+          const src = th.dataset.mtSrc;
+          const idx = parseInt(th.dataset.mtIdx, 10);
+          document.getElementById('modalHero').innerHTML = `<img src="${src}" alt="${p.title}" onerror="this.parentElement.innerHTML = window.__ph('${p.id}', '${src}', ${idx});" />`;
+        });
+      });
+      detailOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDetailModal() {
+      detailOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('detailClose').addEventListener('click', closeDetailModal);
+    detailOverlay.addEventListener('click', (e) => { if (e.target === detailOverlay) closeDetailModal(); });
+
+    // Shortlist Drawer
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    function renderSavedDrawer() {
+      const box = document.getElementById('savedList');
+      const items = PROJECTS.filter(p => savedIds.includes(p.id));
+      if (!items.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--ink-muted);padding:40px 12px;font-size:13.5px;">No properties saved yet. Tap the heart icon on any project to build your shortlist.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(p => `
+        <div class="saved-item">
+          <div style="min-width:0;">
+            <strong style="display:block;font-size:14px;">${p.title}</strong>
+            <small style="color:var(--ink-muted);">${p.location}</small>
+          </div>
+          <button type="button" class="icon-btn" data-rm="${p.id}" aria-label="Remove ${p.title}" style="width:32px;height:32px;flex-shrink:0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          savedIds = savedIds.filter(x => x !== btn.dataset.rm);
+          persistSaved();
+          renderProjects();
+        });
+      });
+    }
+    document.getElementById('savedBtn').addEventListener('click', () => {
+      renderSavedDrawer();
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    function closeDrawer() {
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => { if (e.target === drawerOverlay) closeDrawer(); });
+    document.getElementById('sendShortlistBtn').addEventListener('click', () => {
+      const items = PROJECTS.filter(p => savedIds.includes(p.id));
+      if (!items.length) return showToast('Save at least one property first');
+      const lines = items.map((p, i) => `${i + 1}. ${p.title} (${p.location})`).join('\n');
+      const text = `Hi, I am interested in these shortlisted properties:\n${lines}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    // Fullscreen Lightbox
+    const lightboxOverlay = document.getElementById('lightboxOverlay');
+    let lbProj = null, lbIdx = 0;
+    function renderLightbox() {
+      if (!lbProj) return;
+      const src = lbProj.images[lbIdx];
+      document.getElementById('lbCaption').textContent = `${lbProj.title} — ${src}`;
+      document.getElementById('lbCount').textContent = `${lbIdx + 1} / ${lbProj.images.length}`;
+      document.getElementById('lbMedia').innerHTML = `<img src="${src}" alt="${lbProj.title} photo ${lbIdx + 1}" onerror="this.parentElement.innerHTML = window.__ph('${lbProj.id}', '${src}', ${lbIdx});" />`;
+      const showArrows = lbProj.images.length > 1;
+      document.getElementById('lbPrev').style.display = showArrows ? 'grid' : 'none';
+      document.getElementById('lbNext').style.display = showArrows ? 'grid' : 'none';
+    }
+    function openLightbox(id, idx = 0) {
+      lbProj = PROJECTS.find(x => x.id === id);
+      if (!lbProj) return;
+      lbIdx = idx;
+      renderLightbox();
+      lightboxOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightboxOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      if (!lbProj) return;
+      lbIdx = (lbIdx - 1 + lbProj.images.length) % lbProj.images.length;
+      renderLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      if (!lbProj) return;
+      lbIdx = (lbIdx + 1) % lbProj.images.length;
+      renderLightbox();
+    });
+    lightboxOverlay.addEventListener('click', (e) => { if (e.target === lightboxOverlay) closeLightbox(); });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal(); closeDrawer(); closeLightbox();
+      } else if (lightboxOverlay.classList.contains('open') && lbProj) {
+        if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbProj.images.length; renderLightbox(); }
+        if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbProj.images.length) % lbProj.images.length; renderLightbox(); }
       }
     });
 
-    // Category Filter Chips
-    const chips = document.querySelectorAll('#chips button');
-    const cards = document.querySelectorAll('#grid article');
-    chips.forEach(btn => {
+    // Interactive EMI Calculator
+    const emiInputs = ['emiPrice', 'emiDown', 'emiRate', 'emiYears'].map(id => document.getElementById(id));
+    function fmtINR(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+    function updateRangeFill(el) {
+      const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+      el.style.setProperty('--pct', `${pct}%`);
+    }
+    function calcEMI() {
+      const [pEl, dEl, rEl, yEl] = emiInputs;
+      [pEl, dEl, rEl, yEl].forEach(updateRangeFill);
+
+      const priceL = parseFloat(pEl.value);
+      const downPct = parseFloat(dEl.value);
+      const annualRate = parseFloat(rEl.value);
+      const years = parseInt(yEl.value, 10);
+
+      const priceRupees = priceL * 100000;
+      const downRupees = priceRupees * (downPct / 100);
+      const principal = priceRupees - downRupees;
+      const mr = annualRate / 12 / 100;
+      const n = years * 12;
+      const emi = (principal * mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1);
+      const total = emi * n;
+      const interest = total - principal;
+
+      document.getElementById('emiPriceVal').textContent = priceL >= 100 ? `₹${(priceL / 100).toFixed(2)} Cr` : `₹${priceL} Lakhs`;
+      document.getElementById('emiDownVal').textContent = `${downPct}% (₹${(downRupees / 100000).toFixed(1)} L)`;
+      document.getElementById('emiRateVal').textContent = `${annualRate.toFixed(1)}%`;
+      document.getElementById('emiYearsVal').textContent = `${years} Years`;
+      document.getElementById('emiMonthly').textContent = fmtINR(emi);
+      document.getElementById('emiLoanVal').textContent = `₹${(principal / 100000).toFixed(1)} L`;
+      document.getElementById('emiIntVal').textContent = `₹${(interest / 100000).toFixed(1)} L`;
+
+      const C = 301.59;
+      const pShare = principal / total;
+      const pLen = C * pShare;
+      const iLen = C * (1 - pShare);
+      document.getElementById('donutPrincipal').style.strokeDashoffset = C - pLen;
+      const intArc = document.getElementById('donutInterest');
+      intArc.style.strokeDashoffset = C - iLen;
+      intArc.style.transform = `rotate(${pShare * 360}deg)`;
+    }
+    emiInputs.forEach(el => el.addEventListener('input', calcEMI));
+    calcEMI();
+
+    // Requirement Form Interactive Chips + Live WhatsApp Preview
+    let selType = '3BHK Duplex Villa';
+    let selBudget = '₹30L – ₹60L';
+    function buildReqText() {
+      const name = document.getElementById('reqName').value.trim() || '[Your Name]';
+      const phone = document.getElementById('reqPhone').value.trim() || '[Phone]';
+      const msg = document.getElementById('reqMsg').value.trim() || 'Please share matching options.';
+      return `Hi, I am ${name} (${phone}).\nLooking for: ${selType}\nBudget: ${selBudget}\nNotes: ${msg}`;
+    }
+    function updatePreview() {
+      document.getElementById('waPreview').textContent = buildReqText();
+    }
+    document.querySelectorAll('#typeChips .sel-chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('chip-on'));
-        btn.classList.add('chip-on');
-        const filter = btn.dataset.f;
-        cards.forEach(card => {
-          const cats = (card.dataset.c || '').split(' ');
-          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
-        });
+        document.querySelectorAll('#typeChips .sel-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selType = btn.dataset.val;
+        updatePreview();
       });
     });
+    document.querySelectorAll('#budgetChips .sel-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#budgetChips .sel-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selBudget = btn.dataset.val;
+        updatePreview();
+      });
+    });
+    ['reqName', 'reqPhone', 'reqMsg'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+    updatePreview();
 
-    // Requirement Form -> WhatsApp
     document.getElementById('reqForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('reqName').value.trim();
-      const phone = document.getElementById('reqPhone').value.trim();
-      const type = document.getElementById('reqType').value;
-      const budget = document.getElementById('reqBudget').value.trim() || 'Not specified';
-      const msg = document.getElementById('reqMsg').value.trim() || 'Please share matching options.';
-      const text = `Hi, I am ${name} (${phone}).%0ALooking for: ${type}%0ABudget: ${budget}%0ANotes: ${msg}`;
-      window.open(`https://wa.me/918074270701?text=${text}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildReqText())}`, '_blank', 'noopener');
     });
+    document.getElementById('copyReqBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildReqText());
+        showToast('Requirement summary copied!');
+      } catch { showToast('Copy not supported here'); }
+    });
+    document.getElementById('copyPhoneBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(PHONE_DISPLAY);
+        showToast(`Copied ${PHONE_DISPLAY}`);
+      } catch { window.location.href = `tel:+${WA_NUMBER}`; }
+    });
+
+    // Initial Render
+    persistSaved();
+    renderProjects();
+    bindGlassEffects(document);
+    setTimeout(() => moveFilterPill(document.querySelector('.filter-btn.active')), 80);
   </script>
 </body>
 </html>
